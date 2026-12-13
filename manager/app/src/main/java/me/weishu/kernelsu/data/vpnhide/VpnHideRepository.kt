@@ -99,26 +99,28 @@ class VpnHideRepository(
                 if (globalMode) {
                     // Global mode: apply mask to all apps by default; listed UIDs are excluded (mask 0)
                     appendLine("default $maskHex")
-                    if (cleanUids.isNotEmpty()) {
+                    cleanUids.chunked(8).forEach { chunk ->
                         append("targets 0")
-                        cleanUids.forEach { uid ->
+                        chunk.forEach { uid ->
                             append(' ')
                             append(uid.toUInt().toString(16))
                         }
                         appendLine()
                     }
-                    appendLine("end ${cleanUids.size}")
+                    appendLine("end ${cleanUids.size.toUInt().toString(16)}")
                 } else {
                     // Blacklist mode: default 0; apply mask only to selected UIDs
                     appendLine("default 0")
                     if (cleanUids.isNotEmpty() && hookMask != 0) {
-                        append("targets $maskHex")
-                        cleanUids.forEach { uid ->
-                            append(' ')
-                            append(uid.toUInt().toString(16))
+                        cleanUids.chunked(8).forEach { chunk ->
+                            append("targets $maskHex")
+                            chunk.forEach { uid ->
+                                append(' ')
+                                append(uid.toUInt().toString(16))
+                            }
+                            appendLine()
                         }
-                        appendLine()
-                        appendLine("end ${cleanUids.size}")
+                        appendLine("end ${cleanUids.size.toUInt().toString(16)}")
                     } else {
                         appendLine("end 0")
                     }
