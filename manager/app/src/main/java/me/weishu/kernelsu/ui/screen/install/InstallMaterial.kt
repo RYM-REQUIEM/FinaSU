@@ -304,7 +304,7 @@ private fun AnyKernelInstallContent(
             }
         }
         item {
-            SegmentedSwitchItem(
+            SegmentedCheckboxItem(
                 title = stringResource(R.string.install_anykernel_backup_boot),
                 summary = stringResource(R.string.install_anykernel_backup_boot_summary),
                 checked = uiState.backupBootBeforeAnyKernel,
@@ -312,7 +312,7 @@ private fun AnyKernelInstallContent(
             )
         }
         item {
-            SegmentedSwitchItem(
+            SegmentedCheckboxItem(
                 title = stringResource(R.string.install_anykernel_skip_version_check),
                 summary = stringResource(R.string.install_anykernel_skip_version_check_summary),
                 checked = uiState.skipAnyKernelVersionCheck,

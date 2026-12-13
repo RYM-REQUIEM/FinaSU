@@ -414,7 +414,9 @@ fun flashAnyKernel(
     return try {
         check(rootAvailable()) { ksuApp.getString(R.string.install_anykernel_root_required) }
         if (backupBoot) {
-            val activeSlot = getSlotSuffix(false).trim()
+            val activeSlot = withNewRootShell {
+                ShellUtils.fastCmd(this, "getprop ro.boot.slot_suffix")
+            }.trim()
             val targetSlot = if (inactiveSlot && (activeSlot == "_a" || activeSlot == "_b")) {
                 if (activeSlot == "_a") "_b" else "_a"
             } else {
