@@ -17,7 +17,7 @@ add_library(kernelsu
         security.cc
         )
 
-target_include_directories(kernelsu PRIVATE .)
+target_include_directories(kernelsu PRIVATE . "${CMAKE_CURRENT_SOURCE_DIR}/../../../../..")
 
 find_library(log-lib log)
 

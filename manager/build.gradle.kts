@@ -27,9 +27,10 @@ fun getGitDescribe(): String {
 
 fun getVersionCode(): Int {
     val commitCount = getGitCommitCount()
-    return 30000 + commitCount
+    return if (commitCount < 3000) 33500 + commitCount else 30000 + commitCount
 }
 
 fun getVersionName(): String {
-    return getGitDescribe()
+    val desc = getGitDescribe()
+    return if (desc.startsWith("v")) "$desc-Requiem" else "v2.0.4-Requiem-$desc"
 }
