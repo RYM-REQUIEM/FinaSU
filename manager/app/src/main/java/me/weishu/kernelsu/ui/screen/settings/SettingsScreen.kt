@@ -127,6 +127,8 @@ fun rememberSettingsActions(
         onOpenSlotInfo = { navigator.push(Route.SlotInfo) },
         onOpenScriptRun = { navigator.push(Route.ScriptRun) },
         onOpenDeviceSpoof = { navigator.push(Route.DeviceSpoof) },
+        onOpenLsposed = { navigator.push(Route.LsposedStatus) },
+        onOpenLogViewer = { navigator.push(Route.LogViewer()) },
         onSetDefaultUmountModules = viewModel::setDefaultUmountModules,
         onSetEnableWebDebugging = viewModel::setEnableWebDebugging,
         onSetHomeLayoutStyle = viewModel::setHomeLayoutStyle,

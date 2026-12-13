@@ -169,6 +169,8 @@ data class SettingsScreenActions(
     val onOpenSlotInfo: () -> Unit = {},
     val onOpenScriptRun: () -> Unit = {},
     val onOpenDeviceSpoof: () -> Unit = {},
+    val onOpenLsposed: () -> Unit = {},
+    val onOpenLogViewer: () -> Unit = {},
     val onSetDefaultUmountModules: (Boolean) -> Unit,
     val onSetEnableWebDebugging: (Boolean) -> Unit,
     val onSetHomeLayoutStyle: (String) -> Unit,

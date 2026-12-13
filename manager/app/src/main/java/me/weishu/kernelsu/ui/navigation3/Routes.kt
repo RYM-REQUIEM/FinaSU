@@ -63,6 +63,14 @@ sealed interface Route : NavKey, Parcelable {
 
     @Parcelize
     @Serializable
+    data object LsposedStatus : Route
+
+    @Parcelize
+    @Serializable
+    data class LogViewer(val initialTab: String = "dmesg") : Route
+
+    @Parcelize
+    @Serializable
     data object Nomount : Route
 
     @Parcelize

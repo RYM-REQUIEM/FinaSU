@@ -23,6 +23,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.Android
+import androidx.compose.material.icons.filled.Extension
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
+import me.weishu.kernelsu.data.lsposed.AppLsposedInfo
+import me.weishu.kernelsu.data.lsposed.LsposedRepository
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
@@ -172,6 +178,14 @@ private fun AppProfileInner(
     }
     val nonRootMode = if (profile.nonRootUseDefault) Mode.Default else Mode.Custom
     val mode = if (isRootGranted) rootMode else nonRootMode
+    val lspScope = rememberCoroutineScope()
+    val lspRepo = remember { LsposedRepository() }
+    var lspInfo by remember(packageName) { mutableStateOf(AppLsposedInfo()) }
+    LaunchedEffect(packageName) {
+        if (!isSpecialApp && !isUidGroup && packageName.isNotBlank()) {
+            lspInfo = runCatching { lspRepo.appInfo(packageName) }.getOrDefault(AppLsposedInfo())
+        }
+    }
 
     Column(modifier = modifier) {
         SegmentedColumn(
@@ -248,6 +262,25 @@ private fun AppProfileInner(
                         headlineContent = { Text(stringResource(R.string.profile)) },
                         supportingContent = { Text(mode.text, color = MaterialTheme.colorScheme.onSurfaceVariant) },
                         leadingContent = { Icon(Icons.Filled.AccountCircle, null) },
+                    )
+                }
+                if (!isSpecialApp && !isUidGroup && lspInfo.lsposedAvailable) add {
+                    val lspSubtitle = when {
+                        lspInfo.isXposedModule -> stringResource(
+                            if (lspInfo.moduleEnabled) R.string.lsposed_app_module_on else R.string.lsposed_app_module_off,
+                            lspInfo.moduleScopeCount,
+                        )
+                        lspInfo.hookedByModules.isNotEmpty() -> stringResource(
+                            R.string.lsposed_app_hooked_by,
+                            lspInfo.hookedByModules.joinToString(", "),
+                        )
+                        else -> stringResource(R.string.lsposed_app_open_hint)
+                    }
+                    SegmentedListItem(
+                        headlineContent = { Text(stringResource(R.string.lsposed_app_entry_title)) },
+                        supportingContent = { Text(lspSubtitle, color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                        leadingContent = { Icon(Icons.Filled.Extension, null) },
+                        onClick = { lspScope.launch { lspRepo.openLsposedManager() } },
                     )
                 }
             }

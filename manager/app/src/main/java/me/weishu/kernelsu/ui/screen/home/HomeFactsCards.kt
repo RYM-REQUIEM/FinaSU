@@ -13,6 +13,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DeveloperBoard
+import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.Fingerprint
 import androidx.compose.material.icons.filled.Layers
@@ -41,6 +42,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import me.weishu.kernelsu.R
+import me.weishu.kernelsu.data.lsposed.LsposedRepository
+import me.weishu.kernelsu.data.lsposed.LsposedStatus
 import me.weishu.kernelsu.data.model.FolkMountProvider
 import me.weishu.kernelsu.data.vpnhide.VpnHideRepository
 import me.weishu.kernelsu.data.vpnhide.VpnHideStatus
@@ -132,6 +135,7 @@ internal fun HomeFactsTile(
         }
         if (!display.hideSusfs) SusfsHomeRow(state.susfs, onSusfs)
         VpnHideHomeRow()
+        LsposedHomeRow()
     }
 }
 
@@ -267,6 +271,7 @@ internal fun InfoCard(
                 }
             }
             VpnHideInfoRow()
+            LsposedInfoRow()
             if (susfs.detected && !display.hideSusfs) {
                 val interactionSource = remember { MutableInteractionSource() }
                 val haptic = LocalHapticFeedback.current
@@ -378,6 +383,87 @@ private fun VpnHideInfoRow() {
                 FolkLivePulseDot(
                     color = MaterialTheme.colorScheme.primary,
                     active = st.errorCode == 0,
+                )
+                if (isCouiHomeSkin()) {
+                    Icon(
+                        painter = painterResource(R.drawable.manager_coui_next),
+                        contentDescription = null,
+                        modifier = Modifier.size(24.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        },
+    )
+}
+
+@Composable
+private fun LsposedHomeRow() {
+    val navigator = LocalNavigator.current
+    val lsp by produceState<LsposedStatus?>(initialValue = null) {
+        value = runCatching { LsposedRepository().status() }.getOrNull()
+    }
+    val st = lsp?.takeIf { it.installed } ?: return
+    val overColor = LocalHomeTileCardContentColor.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { navigator.push(Route.LsposedStatus) }
+            .padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        FolkLivePulseDot(
+            color = overColor ?: MaterialTheme.colorScheme.primary,
+            active = st.running,
+        )
+        Spacer(Modifier.width(8.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = "LSPosed · ${st.version}",
+                style = FolkType.Summary,
+                color = overColor ?: MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                text = if (st.running) "${st.activeModuleCount}/${st.modules.size} modules · PID ${st.daemonPid}"
+                else "Daemon stopped",
+                style = FolkType.Machine,
+                color = overColor?.copy(alpha = 0.8f)
+                    ?: LocalWallpaperSupportingColor.current
+                    ?: MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun LsposedInfoRow() {
+    val navigator = LocalNavigator.current
+    val lsp by produceState<LsposedStatus?>(initialValue = null) {
+        value = runCatching { LsposedRepository().status() }.getOrNull()
+    }
+    val st = lsp?.takeIf { it.installed } ?: return
+    val interactionSource = remember { MutableInteractionSource() }
+    val haptic = LocalHapticFeedback.current
+    InfoRow(
+        icon = Icons.Filled.Extension,
+        label = stringResource(R.string.lsposed_title),
+        value = if (st.running) "${st.version} · ${st.activeModuleCount}/${st.modules.size} modules"
+        else "${st.version} · Stopped",
+        modifier = Modifier
+            .folkPressScale(interactionSource)
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null,
+                onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    navigator.push(Route.LsposedStatus)
+                },
+            ),
+        trailingContent = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                FolkLivePulseDot(
+                    color = MaterialTheme.colorScheme.primary,
+                    active = st.running,
                 )
                 if (isCouiHomeSkin()) {
                     Icon(

@@ -429,6 +429,12 @@ open class MainActivity : FragmentActivity() {
                                 entry<Route.DeviceSpoof> {
                                     me.weishu.kernelsu.ui.screen.tools.DeviceSpoofScreen()
                                 }
+                                entry<Route.LsposedStatus> {
+                                    me.weishu.kernelsu.ui.screen.tools.LsposedScreen()
+                                }
+                                entry<Route.LogViewer> { route ->
+                                    me.weishu.kernelsu.ui.screen.tools.LogViewerScreen(route.initialTab)
+                                }
                                 entry<Route.Nomount> {
                                     me.weishu.kernelsu.ui.screen.nomount.NomountScreen()
                                 }

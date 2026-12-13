@@ -21,4 +21,15 @@ data class Module(
     val actionIconPath: String?,
     val webUiIconPath: String?,
     val preinit: String = "",
+    val sizeBytes: Long = 0L,
 )
+
+fun formatModuleSize(bytes: Long): String {
+    if (bytes <= 0L) return ""
+    val kb = bytes / 1024.0
+    if (kb < 1024.0) return String.format(java.util.Locale.US, "%.0f KB", kb)
+    val mb = kb / 1024.0
+    if (mb < 1024.0) return String.format(java.util.Locale.US, "%.1f MB", mb)
+    val gb = mb / 1024.0
+    return String.format(java.util.Locale.US, "%.2f GB", gb)
+}

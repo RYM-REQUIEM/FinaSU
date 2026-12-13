@@ -861,8 +861,9 @@ private fun ModuleCardContentCoui(
         else -> null
     }
 
+    val sizeLabel = me.weishu.kernelsu.data.model.formatModuleSize(module.sizeBytes)
     val hasAnyLabel =
-        showMoreInfo || module.remove || zygiskBlocked || (hasUpdate && !module.update) || module.update
+        showMoreInfo || sizeLabel.isNotEmpty() || module.remove || zygiskBlocked || (hasUpdate && !module.update) || module.update
 
     Column(Modifier.fillMaxWidth().padding(16.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
@@ -875,6 +876,9 @@ private fun ModuleCardContentCoui(
                     ) {
                         if (showMoreInfo) {
                             ModuleTagCoui(module.id, coui.container, coui.onSurface, tagOutline)
+                        }
+                        if (sizeLabel.isNotEmpty()) {
+                            ModuleTagCoui(sizeLabel, coui.container, coui.onSurfaceVariant, tagOutline)
                         }
                         if (module.remove) {
                             ModuleTagCoui(stringResource(R.string.uninstall), errorContainer, onErrorContainer)

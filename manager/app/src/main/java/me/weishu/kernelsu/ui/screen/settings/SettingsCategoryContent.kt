@@ -14,7 +14,9 @@ import androidx.compose.material.icons.automirrored.filled.Rule
 import androidx.compose.material.icons.filled.Adb
 import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.Article
 import androidx.compose.material.icons.filled.DeveloperBoard
+import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.DeveloperMode
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Delete
@@ -1147,6 +1149,32 @@ fun FunctionCategoryContent(uiState: SettingsUiState, actions: SettingsScreenAct
                         },
                         leadingContent = { Icon(Icons.Filled.DeveloperBoard, null) },
                         onClick = actions.onOpenDeviceSpoof,
+                        trailingContent = {
+                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null)
+                        },
+                    )
+                },
+                {
+                    SettingsItem(
+                        headlineContent = { Text(stringResource(id = R.string.lsposed_title)) },
+                        supportingContent = {
+                            Text(stringResource(id = R.string.lsposed_entry_summary))
+                        },
+                        leadingContent = { Icon(Icons.Filled.Extension, null) },
+                        onClick = actions.onOpenLsposed,
+                        trailingContent = {
+                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null)
+                        },
+                    )
+                },
+                {
+                    SettingsItem(
+                        headlineContent = { Text(stringResource(id = R.string.log_viewer_title)) },
+                        supportingContent = {
+                            Text(stringResource(id = R.string.log_viewer_entry_summary))
+                        },
+                        leadingContent = { Icon(Icons.Filled.Article, null) },
+                        onClick = actions.onOpenLogViewer,
                         trailingContent = {
                             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null)
                         },

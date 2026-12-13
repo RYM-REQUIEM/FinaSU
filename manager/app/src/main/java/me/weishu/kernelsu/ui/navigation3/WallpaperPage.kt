@@ -38,6 +38,8 @@ private val NavKey.wallpaperPage: Int?
         Route.SlotInfo,
         Route.ScriptRun,
         Route.DeviceSpoof,
+        Route.LsposedStatus,
+        is Route.LogViewer,
         Route.Nomount,
         Route.FolkZygisk,
         Route.UmountPaths,

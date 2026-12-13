@@ -1188,4 +1188,40 @@
     <string name="fz_telemetry_logs">Последние записи лога Zygisk</string>
     <string name="fz_telemetry_logs_show">Нажмите, чтобы развернуть последние строки лога</string>
     <string name="fz_telemetry_logs_empty">Свежих строк FolkZygisk в logcat.log не найдено</string>
+    <!-- Статус LSPosed и Единый просмотрщик логов -->
+    <string name="lsposed_title">LSPosed</string>
+    <string name="lsposed_entry_summary">Статус демона lspd, список активных Xposed-модулей, быстрый запуск LSPosed и его логи</string>
+    <string name="lsposed_status_section">Состояние LSPosed</string>
+    <string name="lsposed_daemon_active">LSPosed активен</string>
+    <string name="lsposed_daemon_inactive">LSPosed не запущен</string>
+    <string name="lsposed_loading">Проверка демона LSPosed и модулей…</string>
+    <string name="lsposed_not_installed">Модуль LSPosed не найден в /data/adb/lspd</string>
+    <string name="lsposed_running_summary">%1$s · PID %2$s · активно модулей: %3$d/%4$d</string>
+    <string name="lsposed_stopped_summary">%1$s · демон остановлен</string>
+    <string name="lsposed_open_manager">Открыть LSPosed</string>
+    <string name="lsposed_open_failed">Не удалось запустить менеджер LSPosed</string>
+    <string name="lsposed_view_logs">Логи LSPosed</string>
+    <string name="lsposed_modules_section">Xposed-модули (%1$d/%2$d активно)</string>
+    <string name="lsposed_no_scope">Область действия не выбрана</string>
+    <string name="lsposed_scope_count">Область (%1$d): %2$s</string>
+    <string name="lsposed_app_entry_title">Настройки LSPosed</string>
+    <string name="lsposed_app_module_on">Активный Xposed-модуль (в области: %1$d) — нажмите для открытия LSPosed</string>
+    <string name="lsposed_app_module_off">Выключенный Xposed-модуль (в области: %1$d) — нажмите для открытия LSPosed</string>
+    <string name="lsposed_app_hooked_by">Хукают модули: %1$s — нажмите для открытия LSPosed</string>
+    <string name="lsposed_app_open_hint">Нажмите, чтобы перейти в настройки LSPosed</string>
+
+    <string name="log_viewer_title">Просмотр всех логов</string>
+    <string name="log_viewer_entry_summary">Лог ядра (dmesg), kernel panic (pstore/dropbox), logcat, LSPosed, FolkZygisk, NoMount и VPNHide</string>
+    <string name="log_src_dmesg">Ядро (dmesg)</string>
+    <string name="log_src_panic">Panic / Краши</string>
+    <string name="log_src_logcat">Logcat</string>
+    <string name="log_src_lsposed">LSPosed</string>
+    <string name="log_src_zygisk">FolkZygisk</string>
+    <string name="log_src_kernel_sub">NoMount / SUSFS / VPN</string>
+    <string name="log_src_boot">Загрузка / Скрипты</string>
+    <string name="log_viewer_search_hint">Поиск по логу…</string>
+    <string name="log_viewer_errors_only">Ошибки</string>
+    <string name="log_viewer_copied">Лог скопирован в буфер</string>
+    <string name="log_viewer_saved">Сохранено в %1$s</string>
+    <string name="log_viewer_save_failed">Не удалось сохранить лог</string>
 </resources>

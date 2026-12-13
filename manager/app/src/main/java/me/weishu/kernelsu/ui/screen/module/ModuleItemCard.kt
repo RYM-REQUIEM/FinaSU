@@ -149,8 +149,9 @@ private fun ModuleCardContent(
     val displayAuthor = customInfo?.author?.takeIf { it.isNotBlank() } ?: module.author
     val displayDescription = customInfo?.description?.takeIf { it.isNotBlank() } ?: module.description
 
+    val sizeLabel = me.weishu.kernelsu.data.model.formatModuleSize(module.sizeBytes)
     val hasAnyLabel =
-        showMoreInfo || module.remove || zygiskBlocked || (hasUpdate && !module.update) || module.update
+        showMoreInfo || sizeLabel.isNotEmpty() || module.remove || zygiskBlocked || (hasUpdate && !module.update) || module.update
     val preinitWarning = when (module.preinit) {
         "no_space" -> R.string.module_preinit_no_space
         "error" -> R.string.module_preinit_error
@@ -173,6 +174,13 @@ private fun ModuleCardContent(
                                 text = module.id,
                                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            )
+                        }
+                        if (sizeLabel.isNotEmpty()) {
+                            ModuleLabel(
+                                text = sizeLabel,
+                                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                             )
                         }
                         if (module.remove) {

@@ -1191,4 +1191,40 @@
     <string name="fz_telemetry_logs">Recent Zygisk logcat entries</string>
     <string name="fz_telemetry_logs_show">Tap to expand recent runtime logs</string>
     <string name="fz_telemetry_logs_empty">No recent FolkZygisk lines in logcat.log</string>
+    <!-- LSPosed Status & Unified Log Viewer -->
+    <string name="lsposed_title">LSPosed</string>
+    <string name="lsposed_entry_summary">Check lspd daemon status, active Xposed modules, open LSPosed or view module logs</string>
+    <string name="lsposed_status_section">LSPosed Daemon</string>
+    <string name="lsposed_daemon_active">LSPosed Active</string>
+    <string name="lsposed_daemon_inactive">LSPosed Inactive</string>
+    <string name="lsposed_loading">Checking LSPosed daemon and modules…</string>
+    <string name="lsposed_not_installed">LSPosed module not detected in /data/adb/lspd</string>
+    <string name="lsposed_running_summary">%1$s · PID %2$s · %3$d/%4$d modules active</string>
+    <string name="lsposed_stopped_summary">%1$s · daemon not running</string>
+    <string name="lsposed_open_manager">Open LSPosed</string>
+    <string name="lsposed_open_failed">Could not launch LSPosed manager</string>
+    <string name="lsposed_view_logs">LSPosed Logs</string>
+    <string name="lsposed_modules_section">Xposed Modules (%1$d/%2$d active)</string>
+    <string name="lsposed_no_scope">No target apps in scope</string>
+    <string name="lsposed_scope_count">Scope (%1$d): %2$s</string>
+    <string name="lsposed_app_entry_title">LSPosed</string>
+    <string name="lsposed_app_module_on">Active Xposed module (%1$d apps in scope) — tap to open LSPosed</string>
+    <string name="lsposed_app_module_off">Disabled Xposed module (%1$d apps in scope) — tap to open LSPosed</string>
+    <string name="lsposed_app_hooked_by">Hooked by: %1$s — tap to open LSPosed</string>
+    <string name="lsposed_app_open_hint">Tap to open LSPosed module &amp; scope settings</string>
+
+    <string name="log_viewer_title">System &amp; Kernel Logs</string>
+    <string name="log_viewer_entry_summary">Inspect dmesg, kernel panics (pstore/dropbox), logcat, LSPosed, FolkZygisk, NoMount &amp; VPNHide</string>
+    <string name="log_src_dmesg">Kernel (dmesg)</string>
+    <string name="log_src_panic">Panic / Crash</string>
+    <string name="log_src_logcat">Logcat</string>
+    <string name="log_src_lsposed">LSPosed</string>
+    <string name="log_src_zygisk">FolkZygisk</string>
+    <string name="log_src_kernel_sub">NoMount / SUSFS / VPN</string>
+    <string name="log_src_boot">Boot / Scripts</string>
+    <string name="log_viewer_search_hint">Filter log lines…</string>
+    <string name="log_viewer_errors_only">Errors</string>
+    <string name="log_viewer_copied">Logs copied to clipboard</string>
+    <string name="log_viewer_saved">Saved to %1$s</string>
+    <string name="log_viewer_save_failed">Failed to save log file</string>
 </resources>
