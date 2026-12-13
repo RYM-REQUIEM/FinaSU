@@ -41,6 +41,9 @@ import androidx.compose.material.icons.filled.Vaccines
 import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.filled.Terminal
+import androidx.compose.material.icons.filled.VpnLock
 import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material.icons.automirrored.rounded.Notes
 import androidx.compose.material.icons.automirrored.rounded.LabelOff
@@ -1092,6 +1095,58 @@ fun FunctionCategoryContent(uiState: SettingsUiState, actions: SettingsScreenAct
                         },
                         leadingContent = { Icon(Icons.Filled.WifiOff, null) },
                         onClick = actions.onOpenNetIsolate,
+                        trailingContent = {
+                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null)
+                        },
+                    )
+                },
+                {
+                    SettingsItem(
+                        headlineContent = { Text(stringResource(id = R.string.vpnhide_title)) },
+                        supportingContent = {
+                            Text(stringResource(id = R.string.vpnhide_entry_summary))
+                        },
+                        leadingContent = { Icon(Icons.Filled.VpnLock, null) },
+                        onClick = actions.onOpenVpnHide,
+                        trailingContent = {
+                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null)
+                        },
+                    )
+                },
+                {
+                    SettingsItem(
+                        headlineContent = { Text(stringResource(id = R.string.slot_info_title)) },
+                        supportingContent = {
+                            Text(stringResource(id = R.string.slot_info_entry_summary))
+                        },
+                        leadingContent = { Icon(Icons.Filled.SwapHoriz, null) },
+                        onClick = actions.onOpenSlotInfo,
+                        trailingContent = {
+                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null)
+                        },
+                    )
+                },
+                {
+                    SettingsItem(
+                        headlineContent = { Text(stringResource(id = R.string.script_runner_title)) },
+                        supportingContent = {
+                            Text(stringResource(id = R.string.script_runner_entry_summary))
+                        },
+                        leadingContent = { Icon(Icons.Filled.Terminal, null) },
+                        onClick = actions.onOpenScriptRun,
+                        trailingContent = {
+                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null)
+                        },
+                    )
+                },
+                {
+                    SettingsItem(
+                        headlineContent = { Text(stringResource(id = R.string.device_spoof_title)) },
+                        supportingContent = {
+                            Text(stringResource(id = R.string.device_spoof_entry_summary))
+                        },
+                        leadingContent = { Icon(Icons.Filled.DeveloperBoard, null) },
+                        onClick = actions.onOpenDeviceSpoof,
                         trailingContent = {
                             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null)
                         },

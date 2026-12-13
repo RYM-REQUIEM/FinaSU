@@ -29,6 +29,7 @@ import com.itos.coui.button.Button as CouiButton
 import com.itos.coui.button.CouiButtonDefaults
 import com.itos.coui.button.CouiButtonStyle
 import me.weishu.kernelsu.R
+import me.weishu.kernelsu.ui.animation.FolkLivePulseDot
 import me.weishu.kernelsu.ui.component.material.FolkButton
 import me.weishu.kernelsu.ui.component.material.LocalWallpaperSupportingColor
 import me.weishu.kernelsu.ui.component.statustag.StatusTag
@@ -198,6 +199,13 @@ internal fun StatusCard(
             Spacer(Modifier.width(20.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (ksuActive && !hookFailed) {
+                        FolkLivePulseDot(
+                            color = MaterialTheme.colorScheme.primary,
+                            active = true,
+                        )
+                        Spacer(Modifier.width(6.dp))
+                    }
                     Text(
                         text = statusTitle,
                         style = FolkType.Title

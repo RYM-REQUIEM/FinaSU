@@ -407,16 +407,64 @@ fun flashAnyKernel(
     onStdout: (String) -> Unit,
     onStderr: (String) -> Unit,
     inactiveSlot: Boolean = false,
+    skipVersionCheck: Boolean = false,
+    backupBoot: Boolean = false,
 ): FlashResult {
     var file: File? = null
     return try {
         check(rootAvailable()) { ksuApp.getString(R.string.install_anykernel_root_required) }
+        if (backupBoot) {
+            val activeSlot = getSlotSuffix(false).trim()
+            val targetSlot = if (inactiveSlot && (activeSlot == "_a" || activeSlot == "_b")) {
+                if (activeSlot == "_a") "_b" else "_a"
+            } else {
+                activeSlot
+            }
+            val ts = java.text.SimpleDateFormat("yyyyMMdd_HHmmss", java.util.Locale.US).format(java.util.Date())
+            val backupPath = "/sdcard/Download/FinaSU_boot${targetSlot}_$ts.img"
+            onStdout("- Backing up /dev/block/by-name/boot$targetSlot -> $backupPath")
+            val bakRes = flashWithIO(
+                "dd if=/dev/block/by-name/boot$targetSlot of='$backupPath' bs=1048576 2>&1",
+                onStdout,
+                onStderr,
+            )
+            if (bakRes.isSuccess) {
+                onStdout("- Boot backup complete")
+            } else {
+                onStderr("! Boot backup failed (continuing flash)")
+            }
+        }
         val archive = File.createTempFile("anykernel3-", ".zip", ksuApp.cacheDir)
         file = archive
         val input = requireNotNull(ksuApp.contentResolver.openInputStream(uri)) {
             ksuApp.getString(R.string.install_anykernel_read_failed)
         }
-        input.use { source -> archive.outputStream().use { source.copyTo(it) } }
+        if (skipVersionCheck) {
+            onStdout("- Rewriting anykernel.sh: do.check_boot_version=0")
+            input.use { raw ->
+                java.util.zip.ZipInputStream(raw.buffered()).use { zis ->
+                    java.util.zip.ZipOutputStream(archive.outputStream().buffered()).use { zos ->
+                        var entry = zis.nextEntry
+                        while (entry != null) {
+                            val outEntry = java.util.zip.ZipEntry(entry.name)
+                            zos.putNextEntry(outEntry)
+                            if (entry.name == "anykernel.sh") {
+                                val text = zis.readBytes().toString(Charsets.UTF_8)
+                                    .replace(Regex("""^do\.check_boot_version=.*$""", RegexOption.MULTILINE), "do.check_boot_version=0")
+                                zos.write(text.toByteArray(Charsets.UTF_8))
+                            } else if (!entry.isDirectory) {
+                                zis.copyTo(zos)
+                            }
+                            zos.closeEntry()
+                            zis.closeEntry()
+                            entry = zis.nextEntry
+                        }
+                    }
+                }
+            }
+        } else {
+            input.use { source -> archive.outputStream().use { source.copyTo(it) } }
+        }
         val quotedPath = "'" + archive.absolutePath.replace("'", "'\"'\"'") + "'"
         val inactiveArg = if (inactiveSlot) " --inactive-slot" else ""
         val result = flashWithIO(

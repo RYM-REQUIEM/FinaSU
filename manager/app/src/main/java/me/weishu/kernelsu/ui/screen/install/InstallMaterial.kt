@@ -282,6 +282,43 @@ private fun AnyKernelInstallContent(
                 )
             }
         }
+        if (uiState.anyKernelBanner != null || uiState.anyKernelString != null) {
+            item {
+                SegmentedListItem(
+                    leadingContent = { Icon(Icons.Filled.FileUpload, null) },
+                    headlineContent = {
+                        Text(uiState.anyKernelBanner ?: stringResource(R.string.install_anykernel_banner_unknown))
+                    },
+                    supportingContent = {
+                        val details = listOfNotNull(
+                            uiState.anyKernelString,
+                            if (uiState.anyKernelChecksBootVersion) {
+                                stringResource(R.string.install_anykernel_has_version_check)
+                            } else {
+                                null
+                            },
+                        ).joinToString("\n")
+                        if (details.isNotEmpty()) Text(details)
+                    },
+                )
+            }
+        }
+        item {
+            SegmentedSwitchItem(
+                title = stringResource(R.string.install_anykernel_backup_boot),
+                summary = stringResource(R.string.install_anykernel_backup_boot_summary),
+                checked = uiState.backupBootBeforeAnyKernel,
+                onCheckedChange = actions.onSetBackupBootBeforeAnyKernel,
+            )
+        }
+        item {
+            SegmentedSwitchItem(
+                title = stringResource(R.string.install_anykernel_skip_version_check),
+                summary = stringResource(R.string.install_anykernel_skip_version_check_summary),
+                checked = uiState.skipAnyKernelVersionCheck,
+                onCheckedChange = actions.onSetSkipAnyKernelVersionCheck,
+            )
+        }
     }
     SegmentedColumn(modifier = Modifier.padding(horizontal = 16.dp)) {
         item {

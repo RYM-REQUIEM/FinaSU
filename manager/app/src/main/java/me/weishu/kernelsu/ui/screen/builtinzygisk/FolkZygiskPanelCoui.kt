@@ -2,11 +2,14 @@ package me.weishu.kernelsu.ui.screen.builtinzygisk
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Analytics
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Extension
@@ -16,17 +19,30 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Tag
+import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
+import me.weishu.kernelsu.ui.animation.FolkLivePulseDot
+import me.weishu.kernelsu.ui.animation.FolkStaggeredReveal
+import me.weishu.kernelsu.ui.util.RootShell
+import java.util.concurrent.TimeUnit
 import com.itos.coui.dialog.CouiDialogAction
 import com.itos.coui.dialog.Dialog as CouiDialog
 import com.itos.coui.theme.CouiTheme
@@ -92,14 +108,15 @@ internal fun FolkZygiskPanelCoui(
                 .padding(bottom = 16.dp + bottomInset),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            StatusSectionCoui(state, status, panel, unknown)
+            FolkStaggeredReveal(0) { StatusSectionCoui(state, status, panel, unknown) }
             if (panel != null) {
-                ModuleSectionCoui(panel)
+                FolkStaggeredReveal(1) { ZygiskRuntimeTelemetryCoui(status) }
+                FolkStaggeredReveal(2) { ModuleSectionCoui(panel) }
                 if (panel.actions.isNotEmpty()) {
-                    ActionSectionCoui(panel.actions, state.busy) { pendingAction = it }
+                    FolkStaggeredReveal(3) { ActionSectionCoui(panel.actions, state.busy) { pendingAction = it } }
                 }
             }
-            DiagnosticsSectionCoui(hasStatus = panel != null, onExport, onCopy)
+            FolkStaggeredReveal(4) { DiagnosticsSectionCoui(hasStatus = panel != null, onExport, onCopy) }
         }
     }
 }
@@ -134,7 +151,18 @@ private fun StatusSectionCoui(
     SegmentedColumn(footer = footer) {
         item {
             SegmentedListItem(
-                headlineContent = { Text(stringResource(phase?.title ?: R.string.folkzygisk_unverified)) },
+                headlineContent = {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        FolkLivePulseDot(
+                            color = MaterialTheme.colorScheme.primary,
+                            active = status?.injectionState in setOf("injected", "partial"),
+                        )
+                        Text(stringResource(phase?.title ?: R.string.folkzygisk_unverified))
+                    }
+                },
                 supportingContent = nextBoot?.let { { Text(it) } },
                 leadingContent = { Icon(Icons.Filled.Code, null) },
             )
@@ -236,4 +264,86 @@ private fun InfoRowCoui(icon: ImageVector, title: String, value: String) {
         supportingContent = { Text(value) },
         leadingContent = { Icon(icon, null) },
     )
+}
+
+@Composable
+private fun ZygiskRuntimeTelemetryCoui(status: FolkZygiskStatus?) {
+    if (status == null) return
+    var showLogs by remember { mutableStateOf(false) }
+    val pids = remember(status) {
+        status.runtime?.abis?.values?.mapNotNull { abi ->
+            abi.daemonPid.takeIf { it > 0 }?.let { "daemon($it)" to it }
+        }.orEmpty() + status.runtime?.abis?.values?.mapNotNull { abi ->
+            abi.zygotePid.takeIf { it > 0 }?.let { "zygote($it)" to it }
+        }.orEmpty()
+    }
+    val procSummary by produceState(initialValue = "", key1 = pids) {
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                val shell = withTimeout(10_000L) { RootShell.awaitRoot() }
+                val cmd = buildString {
+                    if (pids.isEmpty()) {
+                        append("echo 'No active FolkZygisk daemon PID'")
+                    } else {
+                        pids.forEach { (label, pid) ->
+                            append("RSS=$(awk '/VmRSS/{print $2\" \"$3}' /proc/$pid/status 2>/dev/null); ")
+                            append("CTX=$(cat /proc/$pid/attr/current 2>/dev/null | tr -d '\\0'); ")
+                            append("echo \"$label: ${'$'}{RSS:-n/a} | ${'$'}{CTX:-n/a}\"; ")
+                        }
+                    }
+                }
+                val out = mutableListOf<String>()
+                val future = shell.newJob().add(cmd).to(out).enqueue()
+                future.get(10, TimeUnit.SECONDS)
+                out.joinToString("\n").trim()
+            }.getOrDefault("")
+        }
+    }
+    val recentLogs by produceState(initialValue = "", key1 = showLogs) {
+        if (!showLogs) return@produceState
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                val shell = withTimeout(10_000L) { RootShell.awaitRoot() }
+                val out = mutableListOf<String>()
+                val future = shell.newJob()
+                    .add("grep -E 'zygisk|ksud::zygisk' /data/adb/ksu/log/logcat.log 2>/dev/null | tail -n 18")
+                    .to(out)
+                    .enqueue()
+                future.get(10, TimeUnit.SECONDS)
+                out.joinToString("\n").trim()
+            }.getOrDefault("")
+        }
+    }
+
+    SegmentedColumn(title = stringResource(R.string.fz_telemetry_section)) {
+        if (procSummary.isNotBlank()) {
+            item {
+                SegmentedListItem(
+                    enabled = false,
+                    leadingContent = { Icon(Icons.Filled.Analytics, null) },
+                    headlineContent = { Text(stringResource(R.string.fz_telemetry_proc)) },
+                    supportingContent = { Text(procSummary) },
+                )
+            }
+        }
+        item {
+            SegmentedListItem(
+                onClick = { showLogs = !showLogs },
+                leadingContent = { Icon(Icons.Filled.Terminal, null) },
+                headlineContent = { Text(stringResource(R.string.fz_telemetry_logs)) },
+                supportingContent = {
+                    if (!showLogs) {
+                        Text(stringResource(R.string.fz_telemetry_logs_show))
+                    } else {
+                        Text(
+                            text = recentLogs.ifBlank { stringResource(R.string.fz_telemetry_logs_empty) },
+                            fontFamily = FontFamily.Monospace,
+                            fontSize = 11.sp,
+                            lineHeight = 14.sp,
+                        )
+                    }
+                },
+            )
+        }
+    }
 }

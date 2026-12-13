@@ -91,6 +91,8 @@ sealed class FlashIt : Parcelable {
         val displayName: String? = null,
         val sizeBytes: Long? = null,
         val inactiveSlot: Boolean = false,
+        val skipVersionCheck: Boolean = false,
+        val backupBoot: Boolean = false,
     ) : FlashIt()
     @Parcelize
     data class FlashBoot(
@@ -139,7 +141,12 @@ suspend fun flashIt(
     snapshotBeforeFlash(flashIt, onStdout)
     return when (flashIt) {
         is FlashIt.FlashAnyKernel -> me.weishu.kernelsu.ui.util.flashAnyKernel(
-            flashIt.uri, onStdout, onStderr, flashIt.inactiveSlot
+            flashIt.uri,
+            onStdout,
+            onStderr,
+            flashIt.inactiveSlot,
+            flashIt.skipVersionCheck,
+            flashIt.backupBoot,
         )
         is FlashIt.FlashBoot -> installBoot(
             flashIt.boot,

@@ -69,6 +69,8 @@ fun InstallScreen() {
     var enableAdb by rememberSaveable { mutableStateOf(false) }
     var forceBackup by rememberSaveable { mutableStateOf(false) }
     var anyKernelSlotIndex by rememberSaveable { mutableIntStateOf(0) }
+    var skipAnyKernelVersionCheck by rememberSaveable { mutableStateOf(false) }
+    var backupBootBeforeAnyKernel by rememberSaveable { mutableStateOf(true) }
     val settings = remember { SettingsRepositoryImpl() }
     var backupBeforeFlash by rememberSaveable { mutableStateOf(settings.backupBeforeFlash) }
 
@@ -150,6 +152,8 @@ fun InstallScreen() {
                             displayName = method.displayName,
                             sizeBytes = method.sizeBytes,
                             inactiveSlot = method.inactiveSlot,
+                            skipVersionCheck = skipAnyKernelVersionCheck,
+                            backupBoot = backupBootBeforeAnyKernel,
                         )
                         is InstallMethod.DownloadFile -> FlashIt.DownloadBoot(
                             url = method.url ?: return@let,
@@ -186,6 +190,11 @@ fun InstallScreen() {
                     summary = anyKernelSummary,
                     displayName = file.displayName,
                     sizeBytes = file.sizeBytes,
+                    kernelBanner = file.kernelBanner,
+                    kernelString = file.kernelString,
+                    checksBootVersion = file.checksBootVersion,
+                    skipVersionCheck = skipAnyKernelVersionCheck,
+                    backupBoot = backupBootBeforeAnyKernel,
                 )
             }
         }
@@ -286,6 +295,11 @@ fun InstallScreen() {
         anyKernelSizeLabel = anyKernelMethod?.sizeBytes?.let {
             Formatter.formatShortFileSize(context, it)
         } ?: resources.getString(R.string.install_anykernel_size_unknown),
+        anyKernelBanner = anyKernelMethod?.kernelBanner,
+        anyKernelString = anyKernelMethod?.kernelString,
+        anyKernelChecksBootVersion = anyKernelMethod?.checksBootVersion == true,
+        skipAnyKernelVersionCheck = skipAnyKernelVersionCheck,
+        backupBootBeforeAnyKernel = backupBootBeforeAnyKernel,
         anyKernelSlotOptions = if (isAbDevice) {
             listOf(
                 if (slotSuffix.isBlank()) {
@@ -323,6 +337,8 @@ fun InstallScreen() {
                 anyKernelInstallMethod = method.copy(inactiveSlot = anyKernelSlotIndex == 1)
             }
         },
+        onSetSkipAnyKernelVersionCheck = { skipAnyKernelVersionCheck = it },
+        onSetBackupBootBeforeAnyKernel = { backupBootBeforeAnyKernel = it },
         onUploadLkm = {
             selectLkmLauncher.launch(Intent(Intent.ACTION_GET_CONTENT).apply { type = "application/octet-stream" })
         },

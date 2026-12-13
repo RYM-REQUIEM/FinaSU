@@ -21,12 +21,14 @@ import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Vaccines
+import androidx.compose.material.icons.filled.VpnLock
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -40,8 +42,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import me.weishu.kernelsu.R
 import me.weishu.kernelsu.data.model.FolkMountProvider
+import me.weishu.kernelsu.data.vpnhide.VpnHideRepository
+import me.weishu.kernelsu.data.vpnhide.VpnHideStatus
+import me.weishu.kernelsu.ui.animation.FolkLivePulseDot
 import me.weishu.kernelsu.ui.component.material.LocalWallpaperSupportingColor
 import me.weishu.kernelsu.ui.component.material.folkPressScale
+import me.weishu.kernelsu.ui.navigation3.LocalNavigator
+import me.weishu.kernelsu.ui.navigation3.Route
 import me.weishu.kernelsu.ui.theme.FolkType
 import me.weishu.kernelsu.wallpaper.surface.SurfaceConfig
 import me.weishu.kernelsu.wallpaper.surface.SurfaceId
@@ -124,6 +131,7 @@ internal fun HomeFactsTile(
             }
         }
         if (!display.hideSusfs) SusfsHomeRow(state.susfs, onSusfs)
+        VpnHideHomeRow()
     }
 }
 
@@ -249,13 +257,16 @@ internal fun InfoCard(
             }
             if (!display.hideMount) {
                 homeMountValue(mount)?.let { value ->
+                    val navigator = LocalNavigator.current
                     InfoRow(
                         icon = Icons.Filled.Layers,
                         label = stringResource(R.string.home_mount_implementation),
                         value = value,
+                        modifier = Modifier.clickable { navigator.push(Route.Nomount) },
                     )
                 }
             }
+            VpnHideInfoRow()
             if (susfs.detected && !display.hideSusfs) {
                 val interactionSource = remember { MutableInteractionSource() }
                 val haptic = LocalHapticFeedback.current
@@ -298,6 +309,87 @@ internal fun InfoCard(
             }
         }
     }
+}
+
+@Composable
+private fun VpnHideHomeRow() {
+    val navigator = LocalNavigator.current
+    val vpnHide by produceState<VpnHideStatus?>(initialValue = null) {
+        value = runCatching { VpnHideRepository().status() }.getOrNull()
+    }
+    val st = vpnHide?.takeIf { it.available } ?: return
+    val overColor = LocalHomeTileCardContentColor.current
+    val ifaceSuffix = st.vpnInterfaces.firstOrNull()?.name?.let { " · $it" }.orEmpty()
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { navigator.push(Route.VpnHide) }
+            .padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        FolkLivePulseDot(
+            color = overColor ?: MaterialTheme.colorScheme.primary,
+            active = st.errorCode == 0,
+        )
+        Spacer(Modifier.width(8.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = "VPNHide · ${st.backendLabel}$ifaceSuffix",
+                style = FolkType.Summary,
+                color = overColor ?: MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                text = "${st.activeHookCount}/${st.installedHookCount} hooks · ${st.totalInterceptedHits} hits",
+                style = FolkType.Machine,
+                color = overColor?.copy(alpha = 0.8f)
+                    ?: LocalWallpaperSupportingColor.current
+                    ?: MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun VpnHideInfoRow() {
+    val navigator = LocalNavigator.current
+    val vpnHide by produceState<VpnHideStatus?>(initialValue = null) {
+        value = runCatching { VpnHideRepository().status() }.getOrNull()
+    }
+    val st = vpnHide?.takeIf { it.available } ?: return
+    val interactionSource = remember { MutableInteractionSource() }
+    val haptic = LocalHapticFeedback.current
+    val ifaceSuffix = st.vpnInterfaces.firstOrNull()?.name?.let { " · $it" }.orEmpty()
+    InfoRow(
+        icon = Icons.Filled.VpnLock,
+        label = stringResource(R.string.vpnhide_title),
+        value = "${st.backendLabel} · ${st.activeHookCount}/${st.installedHookCount} hooks$ifaceSuffix",
+        modifier = Modifier
+            .folkPressScale(interactionSource)
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null,
+                onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    navigator.push(Route.VpnHide)
+                },
+            ),
+        trailingContent = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                FolkLivePulseDot(
+                    color = MaterialTheme.colorScheme.primary,
+                    active = st.errorCode == 0,
+                )
+                if (isCouiHomeSkin()) {
+                    Icon(
+                        painter = painterResource(R.drawable.manager_coui_next),
+                        contentDescription = null,
+                        modifier = Modifier.size(24.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        },
+    )
 }
 
 @Composable

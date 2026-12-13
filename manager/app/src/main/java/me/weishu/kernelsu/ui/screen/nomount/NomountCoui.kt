@@ -2,28 +2,39 @@ package me.weishu.kernelsu.ui.screen.nomount
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import me.weishu.kernelsu.ui.animation.FolkLivePulseDot
+import me.weishu.kernelsu.ui.animation.FolkStaggeredReveal
+import me.weishu.kernelsu.ui.animation.rememberSmoothProgress
 import com.itos.coui.button.Button as CouiButton
 import com.itos.coui.button.CouiButtonStyle
 import com.itos.coui.dialog.CouiDialogAction
@@ -68,11 +79,12 @@ internal fun NomountCoui(
             modifier = modifier.padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            NomountSetupSectionCoui(state, viewModel)
-            NomountDriverSectionCoui(state, viewModel)
-            NomountInjectionSectionCoui(state, viewModel)
-            NomountModulesSectionCoui(state, viewModel)
-            NomountVisibilitySectionCoui(state, viewModel, navigator::push)
+            FolkStaggeredReveal(0) { NomountSetupSectionCoui(state, viewModel) }
+            FolkStaggeredReveal(1) { NomountDriverSectionCoui(state, viewModel) }
+            FolkStaggeredReveal(2) { NomountTelemetrySectionCoui(state) }
+            FolkStaggeredReveal(3) { NomountInjectionSectionCoui(state, viewModel) }
+            FolkStaggeredReveal(4) { NomountModulesSectionCoui(state, viewModel) }
+            FolkStaggeredReveal(5) { NomountVisibilitySectionCoui(state, viewModel, navigator::push) }
             Spacer(Modifier.height(8.dp + bottomInset))
         }
     }
@@ -190,6 +202,73 @@ private fun couiDriverSummary(state: NomountUiState): String {
         kind,
         reason,
     ).joinToString(" ")
+}
+
+@Composable
+private fun NomountTelemetrySectionCoui(state: NomountUiState) {
+    val status = state.status ?: return
+    if (!status.apiOk) return
+    val ratio = if (status.rulesExpected > 0) {
+        (status.rulesApplied.toFloat() / status.rulesExpected.toFloat()).coerceIn(0f, 1f)
+    } else 0f
+    val smoothRatio = rememberSmoothProgress(ratio, label = "NomountVfsProgress")
+    SegmentedColumn(title = stringResource(R.string.nomount_telemetry_section)) {
+        item {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    FolkLivePulseDot(
+                        color = if (status.injected) MaterialTheme.colorScheme.primary
+                        else MaterialTheme.colorScheme.outline,
+                        active = status.injected,
+                    )
+                    Text(
+                        text = stringResource(
+                            R.string.nomount_telemetry_nodes,
+                            status.rulesApplied,
+                            status.rulesExpected,
+                            status.kernelRules,
+                        ),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                }
+                LinearProgressIndicator(
+                    progress = { smoothRatio },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(6.dp)
+                        .clip(RoundedCornerShape(50)),
+                )
+                Text(
+                    text = stringResource(
+                        R.string.nomount_telemetry_uid_summary,
+                        status.uidsActive.size,
+                        status.uids.size,
+                        status.modules.size,
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        status.dataVerified?.takeIf { it.isNotBlank() }?.let { probe ->
+            item {
+                SegmentedListItem(
+                    enabled = false,
+                    leadingContent = { Icon(Icons.Filled.CheckCircle, null) },
+                    headlineContent = { Text(stringResource(R.string.nomount_telemetry_verified)) },
+                    supportingContent = { Text(probe) },
+                )
+            }
+        }
+    }
 }
 
 @Composable

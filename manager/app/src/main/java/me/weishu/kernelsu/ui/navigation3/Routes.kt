@@ -47,6 +47,22 @@ sealed interface Route : NavKey, Parcelable {
 
     @Parcelize
     @Serializable
+    data object VpnHide : Route
+
+    @Parcelize
+    @Serializable
+    data object SlotInfo : Route
+
+    @Parcelize
+    @Serializable
+    data object ScriptRun : Route
+
+    @Parcelize
+    @Serializable
+    data object DeviceSpoof : Route
+
+    @Parcelize
+    @Serializable
     data object Nomount : Route
 
     @Parcelize

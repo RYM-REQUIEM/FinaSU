@@ -417,6 +417,18 @@ open class MainActivity : FragmentActivity() {
                                 entry<Route.NetIsolate> {
                                     me.weishu.kernelsu.ui.screen.netisolate.NetIsolateScreen()
                                 }
+                                entry<Route.VpnHide> {
+                                    me.weishu.kernelsu.ui.screen.vpnhide.VpnHideScreen()
+                                }
+                                entry<Route.SlotInfo> {
+                                    me.weishu.kernelsu.ui.screen.tools.SlotInfoScreen()
+                                }
+                                entry<Route.ScriptRun> {
+                                    me.weishu.kernelsu.ui.screen.tools.ScriptRunScreen()
+                                }
+                                entry<Route.DeviceSpoof> {
+                                    me.weishu.kernelsu.ui.screen.tools.DeviceSpoofScreen()
+                                }
                                 entry<Route.Nomount> {
                                     me.weishu.kernelsu.ui.screen.nomount.NomountScreen()
                                 }

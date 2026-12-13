@@ -1095,4 +1095,97 @@
     <string name="susfs_priority_missing">Не установлено или временно недоступно</string>
     <string name="susfs_priority_load_error">Не удалось загрузить список приложений.</string>
     <string name="susfs_priority_empty">Подходящих приложений нет.</string>
+
+    <!-- FinaSU Requiem: VPNHide, Smart AK3, Слоты, Скрипты, Спуфинг, Телеметрия -->
+    <string name="vpnhide_title">VPNHide (Встроен в ядро)</string>
+    <string name="vpnhide_entry_summary">Управление /proc/vpnhide_ctl: скрытие VPN-сети и ФС на уровне ядра</string>
+    <string name="vpnhide_section_status">Статус драйвера ядра</string>
+    <string name="vpnhide_section_controls">Правила скрытия</string>
+    <string name="vpnhide_section_stats">Счётчики перехватов (Live)</string>
+    <string name="vpnhide_status_ready">Активен (%1$s)</string>
+    <string name="vpnhide_status_absent">Не обнаружен в ядре</string>
+    <string name="vpnhide_status_absent_summary">Узел /proc/vpnhide_ctl отсутствует. Соберите ядро с CONFIG_VPNHIDE=y.</string>
+    <string name="vpnhide_status_detail">Активно хуков: %1$d/%2$d • Перехвачено проверок: %3$d</string>
+    <string name="vpnhide_active_interfaces">Обнаруженные VPN-интерфейсы</string>
+    <string name="vpnhide_no_active_vpn">Активных VPN-туннелей сейчас нет</string>
+    <string name="vpnhide_global_mode">Глобальный режим (белый список)</string>
+    <string name="vpnhide_global_mode_summary">ВКЛ: скрывать VPN от всех, кроме исключений; ВЫКЛ: скрывать только от выбранных</string>
+    <string name="vpnhide_target_apps">Целевые приложения (скрыть VPN)</string>
+    <string name="vpnhide_excluded_apps">Исключения (видят VPN)</string>
+    <string name="vpnhide_target_count">Выбрано: %1$d / %2$d</string>
+    <string name="vpnhide_network_hooks">Сетевые хуки и маршруты (0x3ff)</string>
+    <string name="vpnhide_network_hooks_summary">Фильтрует /proc/net/route, Netlink (RTM_NEWLINK/GETADDR/GETROUTE/GETRULE) и SIOCGIF*</string>
+    <string name="vpnhide_fs_hiding">Скрытие в файловой системе (0x2000000)</string>
+    <string name="vpnhide_fs_hiding_summary">Скрывает VPN-интерфейсы в /sys/class/net и procfs через CONFIG_VPNHIDE_FS_HIDING</string>
+    <string name="vpnhide_persist_boot">Применять при загрузке</string>
+    <string name="vpnhide_persist_boot_summary">Создаёт /data/adb/service.d/finasu_vpnhide.sh для автозапуска после ребута</string>
+    <string name="vpnhide_debug_log">Отладочные логи в dmesg</string>
+    <string name="vpnhide_debug_log_summary">Писать диагностику VPNHide в лог ядра (dmesg)</string>
+    <string name="vpnhide_clear_rules">Сбросить все правила</string>
+    <string name="vpnhide_clear_rules_summary">Очистить /proc/vpnhide_ctl и удалить скрипт автозапуска</string>
+    <string name="vpnhide_stat_row_summary">UID %1$d • перехвачено: %2$d (хуков: %3$d)</string>
+    <string name="vpnhide_applied">Правила VPNHide применены в ядро</string>
+    <string name="vpnhide_cleared">Правила VPNHide очищены</string>
+    <string name="vpnhide_read_failed">Не удалось прочитать /proc/vpnhide_ctl</string>
+
+    <string name="install_anykernel_banner_unknown">Образ ядра найден (баннер не читается)</string>
+    <string name="install_anykernel_has_version_check">Скрипт проверяет версию (do.check_boot_version=1)</string>
+    <string name="install_anykernel_backup_boot">Бэкап раздела boot перед прошивкой</string>
+    <string name="install_anykernel_backup_boot_summary">Сохраняет дамп целевого слота boot в /sdcard/Download/FinaSU_boot_*.img</string>
+    <string name="install_anykernel_skip_version_check">Пропустить проверку версии AnyKernel3</string>
+    <string name="install_anykernel_skip_version_check_summary">Переписывает do.check_boot_version=0 перед прошивкой (спасает при кастомном баннере)</string>
+
+    <string name="slot_info_title">Менеджер A/B слотов</string>
+    <string name="slot_info_entry_summary">Ядра в boot_a / boot_b, бэкап boot-раздела, переключение слота</string>
+    <string name="slot_active_header">Активный слот (%1$s)</string>
+    <string name="slot_inactive_header">Неактивный слот (%1$s)</string>
+    <string name="slot_backup_boot">Сделать бэкап %1$s в Download</string>
+    <string name="slot_backup_boot_summary">Снимает чистый образ boot-раздела в /sdcard/Download/</string>
+    <string name="slot_switch_to">Переключить следующий запуск на %1$s</string>
+    <string name="slot_switch_summary">Выполняет bootctl set-active-boot-slot (нужна перезагрузка)</string>
+
+    <string name="script_runner_title">Запуск Root-скриптов</string>
+    <string name="script_runner_entry_summary">Запуск .sh-скриптов, shell-команд и быстрой диагностики ядра</string>
+    <string name="script_section_run">Запуск скрипта</string>
+    <string name="script_section_presets">Быстрая диагностика</string>
+    <string name="script_pick_file">Выбрать .sh файл</string>
+    <string name="script_pick_file_summary">Выбрать скрипт из памяти и выполнить от имени root</string>
+    <string name="script_command_hint">Root-команда</string>
+    <string name="script_execute">Выполнить</string>
+    <string name="script_running">Выполнение…</string>
+    <string name="script_finished_code">Завершено (код выхода: %1$d)</string>
+    <string name="script_console_ready">Консоль готова</string>
+    <string name="script_console_placeholder">Здесь появится вывод команды.</string>
+    <string name="script_copy_output">Копировать вывод</string>
+    <string name="script_output_copied">Вывод скопирован в буфер</string>
+    <string name="script_preset_health">Проверка ядра и подсистем</string>
+    <string name="script_preset_health_summary">Выводит uname, статус VPNHide, NoMount VFS и SELinux</string>
+    <string name="script_preset_tcp">Проверка BBRv3 и сетевого планировщика</string>
+    <string name="script_preset_tcp_summary">Проверяет активный TCP congestion control и default_qdisc</string>
+    <string name="script_preset_dmesg">Логи ядра (KSU / SUSFS / VPNHide / NoMount)</string>
+    <string name="script_preset_dmesg_summary">Последние 35 строк dmesg по встроенным патчам</string>
+
+    <string name="device_spoof_title">Спуфинг SoC и устройства</string>
+    <string name="device_spoof_entry_summary">Подмена процессора/модели для 120/144 FPS в играх и патча безопасности</string>
+    <string name="device_spoof_presets">Игровые пресеты SoC</string>
+    <string name="device_spoof_options">Сохранение</string>
+    <string name="device_spoof_soc_label">Модель SoC (ro.soc.model)</string>
+    <string name="device_spoof_model_label">Модель устройства (ro.product.model)</string>
+    <string name="device_spoof_patch_label">Патч безопасности (ro.build.version.security_patch)</string>
+    <string name="device_spoof_persist">Сохранять после перезагрузки</string>
+    <string name="device_spoof_persist_summary">Пишет /data/adb/service.d/finasu_spoof.sh через resetprop -n</string>
+    <string name="device_spoof_reset">Удалить автозапуск спуфинга</string>
+    <string name="device_spoof_reset_summary">Удаляет скрипт service.d; после перезагрузки вернутся стоковые свойства</string>
+    <string name="device_spoof_apply">Применить сейчас</string>
+
+    <string name="nomount_telemetry_section">Телеметрия встроенного VFS-драйвера</string>
+    <string name="nomount_telemetry_nodes">Применено %1$d / %2$d правил • %3$d VFS-узлов в ядре</string>
+    <string name="nomount_telemetry_uid_summary">Активные UID-исключения: %1$d (в конфиге: %2$d) • Модулей: %3$d</string>
+    <string name="nomount_telemetry_verified">Проверенный ядром перехват пути</string>
+
+    <string name="fz_telemetry_section">Живая телеметрия процессов и логи</string>
+    <string name="fz_telemetry_proc">Память процессов и контекст SELinux</string>
+    <string name="fz_telemetry_logs">Последние записи лога Zygisk</string>
+    <string name="fz_telemetry_logs_show">Нажмите, чтобы развернуть последние строки лога</string>
+    <string name="fz_telemetry_logs_empty">Свежих строк FolkZygisk в logcat.log не найдено</string>
 </resources>

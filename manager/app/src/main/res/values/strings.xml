@@ -1098,4 +1098,97 @@
     <string name="susfs_priority_missing">Not installed or currently unavailable</string>
     <string name="susfs_priority_load_error">Could not load the app list.</string>
     <string name="susfs_priority_empty">No matching apps.</string>
+
+    <!-- FinaSU Requiem: VPNHide, Smart AK3, Slot Manager, Script Runner, Spoof, Telemetry -->
+    <string name="vpnhide_title">VPNHide (Kernel Built-in)</string>
+    <string name="vpnhide_entry_summary">Control built-in /proc/vpnhide_ctl network &amp; FS hiding</string>
+    <string name="vpnhide_section_status">Kernel Backend Status</string>
+    <string name="vpnhide_section_controls">Protection Rules</string>
+    <string name="vpnhide_section_stats">Live Interception Counters</string>
+    <string name="vpnhide_status_ready">Active (%1$s)</string>
+    <string name="vpnhide_status_absent">Not detected in kernel</string>
+    <string name="vpnhide_status_absent_summary">/proc/vpnhide_ctl not present. Build kernel with CONFIG_VPNHIDE=y.</string>
+    <string name="vpnhide_status_detail">Active hooks: %1$d/%2$d • Total intercepted probes: %3$d</string>
+    <string name="vpnhide_active_interfaces">Detected VPN interfaces</string>
+    <string name="vpnhide_no_active_vpn">No active VPN tunnel detected</string>
+    <string name="vpnhide_global_mode">Global whitelist mode</string>
+    <string name="vpnhide_global_mode_summary">ON: hide VPN from all apps except excluded; OFF: hide only from selected apps</string>
+    <string name="vpnhide_target_apps">Target apps (hide VPN from)</string>
+    <string name="vpnhide_excluded_apps">Excluded apps (allow VPN visibility)</string>
+    <string name="vpnhide_target_count">%1$d / %2$d apps selected</string>
+    <string name="vpnhide_network_hooks">Kernel network &amp; route hooks (0x3ff)</string>
+    <string name="vpnhide_network_hooks_summary">Filters /proc/net/route, Netlink RTM_NEWLINK/GETADDR/GETROUTE/GETRULE &amp; SIOCGIF* ioctls</string>
+    <string name="vpnhide_fs_hiding">Kernel filesystem hiding (0x2000000)</string>
+    <string name="vpnhide_fs_hiding_summary">Conceals VPN interface nodes in /sys/class/net &amp; procfs via CONFIG_VPNHIDE_FS_HIDING</string>
+    <string name="vpnhide_persist_boot">Auto-apply on boot</string>
+    <string name="vpnhide_persist_boot_summary">Writes /data/adb/service.d/finasu_vpnhide.sh to restore rules after reboot</string>
+    <string name="vpnhide_debug_log">Kernel debug logging</string>
+    <string name="vpnhide_debug_log_summary">Log vpnhide config &amp; interception diagnostics to dmesg</string>
+    <string name="vpnhide_clear_rules">Clear all rules</string>
+    <string name="vpnhide_clear_rules_summary">Reset /proc/vpnhide_ctl state and remove boot script</string>
+    <string name="vpnhide_stat_row_summary">UID %1$d • %2$d intercepted probes (%3$d hooks)</string>
+    <string name="vpnhide_applied">VPNHide rules applied to kernel</string>
+    <string name="vpnhide_cleared">VPNHide rules cleared</string>
+    <string name="vpnhide_read_failed">Failed to read /proc/vpnhide_ctl</string>
+
+    <string name="install_anykernel_banner_unknown">Kernel Image detected (banner unreadable)</string>
+    <string name="install_anykernel_has_version_check">Script enforces do.check_boot_version=1</string>
+    <string name="install_anykernel_backup_boot">Backup boot partition before flash</string>
+    <string name="install_anykernel_backup_boot_summary">Saves target boot slot image to /sdcard/Download/FinaSU_boot_*.img</string>
+    <string name="install_anykernel_skip_version_check">Skip AnyKernel3 boot version check</string>
+    <string name="install_anykernel_skip_version_check_summary">Rewrites do.check_boot_version=0 before flashing (prevents custom banner aborts)</string>
+
+    <string name="slot_info_title">A/B Slot Manager</string>
+    <string name="slot_info_entry_summary">Inspect kernels in boot_a / boot_b, backup boot, switch next slot</string>
+    <string name="slot_active_header">Active Slot (%1$s)</string>
+    <string name="slot_inactive_header">Inactive Slot (%1$s)</string>
+    <string name="slot_backup_boot">Backup %1$s to Download</string>
+    <string name="slot_backup_boot_summary">Dumps raw boot partition image to /sdcard/Download/</string>
+    <string name="slot_switch_to">Set %1$s as next active slot</string>
+    <string name="slot_switch_summary">Uses bootctl set-active-boot-slot (reboot to apply)</string>
+
+    <string name="script_runner_title">Root Script Runner</string>
+    <string name="script_runner_entry_summary">Run .sh scripts, root commands &amp; kernel diagnostics</string>
+    <string name="script_section_run">Run Script</string>
+    <string name="script_section_presets">Quick Diagnostics</string>
+    <string name="script_pick_file">Pick .sh script file</string>
+    <string name="script_pick_file_summary">Select a shell script from storage and execute as root</string>
+    <string name="script_command_hint">Root shell command</string>
+    <string name="script_execute">Execute</string>
+    <string name="script_running">Running…</string>
+    <string name="script_finished_code">Finished (exit code %1$d)</string>
+    <string name="script_console_ready">Console ready</string>
+    <string name="script_console_placeholder">Output will appear here.</string>
+    <string name="script_copy_output">Copy output</string>
+    <string name="script_output_copied">Output copied to clipboard</string>
+    <string name="script_preset_health">Kernel &amp; Subsystems Health Check</string>
+    <string name="script_preset_health_summary">Inspect uname, VPNHide, NoMount VFS &amp; SELinux state</string>
+    <string name="script_preset_tcp">TCP Congestion &amp; Qdisc Check</string>
+    <string name="script_preset_tcp_summary">Verify BBRv3 + FQ active networking parameters</string>
+    <string name="script_preset_dmesg">Kernel Mod Logs (dmesg)</string>
+    <string name="script_preset_dmesg_summary">Last 35 dmesg lines for KSU / SUSFS / VPNHide / NoMount</string>
+
+    <string name="device_spoof_title">CPU &amp; Device Spoof</string>
+    <string name="device_spoof_entry_summary">Spoof SoC/model for 120/144 FPS games &amp; security patch prop</string>
+    <string name="device_spoof_presets">Gaming / SoC Presets</string>
+    <string name="device_spoof_options">Persistence</string>
+    <string name="device_spoof_soc_label">SoC model (ro.soc.model)</string>
+    <string name="device_spoof_model_label">Device model (ro.product.model)</string>
+    <string name="device_spoof_patch_label">Security patch (ro.build.version.security_patch)</string>
+    <string name="device_spoof_persist">Persist across reboots</string>
+    <string name="device_spoof_persist_summary">Writes /data/adb/service.d/finasu_spoof.sh using resetprop -n</string>
+    <string name="device_spoof_reset">Remove boot spoof script</string>
+    <string name="device_spoof_reset_summary">Deletes service.d script; stock props restore after reboot</string>
+    <string name="device_spoof_apply">Apply spoof now</string>
+
+    <string name="nomount_telemetry_section">Built-in VFS Kernel Telemetry</string>
+    <string name="nomount_telemetry_nodes">Applied %1$d / %2$d rules • %3$d kernel VFS nodes</string>
+    <string name="nomount_telemetry_uid_summary">Active UID exclusions: %1$d (saved: %2$d) • Active modules: %3$d</string>
+    <string name="nomount_telemetry_verified">Kernel-verified live redirect probe</string>
+
+    <string name="fz_telemetry_section">Live Runtime Telemetry &amp; Logs</string>
+    <string name="fz_telemetry_proc">Process memory &amp; SELinux context</string>
+    <string name="fz_telemetry_logs">Recent Zygisk logcat entries</string>
+    <string name="fz_telemetry_logs_show">Tap to expand recent runtime logs</string>
+    <string name="fz_telemetry_logs_empty">No recent FolkZygisk lines in logcat.log</string>
 </resources>

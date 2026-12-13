@@ -28,6 +28,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import me.weishu.kernelsu.ui.animation.rememberSmoothProgress
 import me.weishu.kernelsu.ui.component.material.LocalWallpaperSupportingColor
 import me.weishu.kernelsu.ui.theme.FolkType
 
@@ -40,7 +41,7 @@ internal fun StatusCircle(
     progress: Float?,
     color: Color,
 ) {
-    val fraction = (progress ?: 0f).coerceIn(0f, 1f)
+    val fraction = rememberSmoothProgress((progress ?: 0f).coerceIn(0f, 1f), label = "StatusCircleProgress")
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -115,6 +116,7 @@ internal fun MetricBar(
     progress: Float,
     color: Color,
 ) {
+    val animatedProgress = rememberSmoothProgress(progress.coerceIn(0f, 1f), label = "MetricBarProgress")
     val overColor = LocalHomeTileCardContentColor.current
     val supportingColor = overColor?.copy(alpha = 0.8f)
         ?: LocalWallpaperSupportingColor.current
@@ -134,7 +136,7 @@ internal fun MetricBar(
             }
             Spacer(Modifier.height(6.dp))
             LinearProgressIndicator(
-                progress = { progress.coerceIn(0f, 1f) },
+                progress = { animatedProgress },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(6.dp)
