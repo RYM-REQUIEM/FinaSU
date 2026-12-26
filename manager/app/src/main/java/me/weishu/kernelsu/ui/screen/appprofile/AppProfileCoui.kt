@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.Android
 import androidx.compose.material.icons.filled.Extension
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
@@ -134,6 +135,8 @@ fun AppProfileScreenCoui(
             isDynamicManager = state.isDynamicManager,
             showDynamicManagerSwitch = state.showDynamicManagerSwitch,
             dynamicManagerEnabled = state.dynamicManagerEnabled,
+            compatSummary = state.compatSummary,
+            onCompatClick = actions.onCompatClick,
             onDynamicManagerChange = actions.onDynamicManagerChange,
         )
     }
@@ -159,6 +162,8 @@ private fun AppProfileInner(
     isDynamicManager: Boolean = false,
     showDynamicManagerSwitch: Boolean = false,
     dynamicManagerEnabled: Boolean = true,
+    compatSummary: String? = null,
+    onCompatClick: () -> Unit = {},
     onDynamicManagerChange: (Boolean) -> Unit = {},
     rulesLoaded: Boolean = true,
 ) {
@@ -255,6 +260,15 @@ private fun AppProfileInner(
                         checked = isDynamicManager,
                         enabled = dynamicManagerEnabled,
                         onCheckedChange = onDynamicManagerChange,
+                    )
+                }
+                if (showDynamicManagerSwitch && isDynamicManager && compatSummary != null) add {
+                    SegmentedListItem(
+                        headlineContent = { Text(stringResource(R.string.dynamic_compat)) },
+                        supportingContent = { Text(compatSummary) },
+                        leadingContent = { Icon(Icons.Filled.Tune, null) },
+                        onClick = onCompatClick,
+                        enabled = dynamicManagerEnabled,
                     )
                 }
                 add {

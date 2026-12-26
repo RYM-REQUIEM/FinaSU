@@ -172,6 +172,13 @@
     <string name="profile_selinux_context">Contexto SELinux</string>
     <string name="profile_umount_modules">Desmontar módulos</string>
     <string name="failed_to_update_app_profile">Error al actualizar el perfil de la aplicación para %s</string>
+    <string name="dynamic_compat">Compatibilidad de versiones</string>
+    <string name="dynamic_compat_code">Código de versión</string>
+    <string name="dynamic_compat_full">Versión completa</string>
+    <string name="dynamic_compat_custom">Versión completa personalizada</string>
+    <string name="dynamic_compat_hint">Deja los campos vacíos para usar los valores predeterminados. Cambiar la versión no añade funciones al kernel.</string>
+    <string name="dynamic_compat_number">Introduce un valor de 1 a 4294967295 o déjalo vacío.</string>
+    <string name="dynamic_compat_length">Una sola línea de hasta 63 bytes en UTF-8.</string>
     <string name="set_as_dynamic_manager">Establecer como gestor dinámico</string>
     <string name="set_as_dynamic_manager_summary">Conservar la firma de esta aplicación y confiar en ella como gestor dinámico</string>
     <string name="dynamic_manager_set_failed">Error al establecer %s como gestor dinámico</string>
@@ -377,6 +384,7 @@
     <string name="settings_folk_mount_nomount_ui_fallback">El arranque anterior no confirmó que la interfaz de NoMount estuviera lista; este arranque usa el motor Built-in. Esto no demuestra que NoMount tenga un fallo.</string>
     <string name="settings_folk_mount_nomount_ui_unconfirmed">No se confirmó que la interfaz de NoMount estuviera lista; el próximo arranque usará el motor Built-in.</string>
     <string name="settings_folk_mount_step_interrupted">Un paso de montaje anterior no terminó; este arranque lo omitió para evitar repetir el mismo fallo.</string>
+    <string name="settings_folk_mount_full_reboot_required">Es posible que los montajes o las reglas anteriores sigan activos. Un reinicio suave no puede sustituirlos de forma segura; se requiere un reinicio completo.</string>
     <string name="settings_folk_mount_write_failed">No se pudo cambiar el modo de Folk Mount.</string>
     <string name="settings_nomount">NoMount</string>
     <string name="nomount_section_driver">Controlador</string>
@@ -633,6 +641,8 @@
     <string name="settings_nav_custom_icons_summary">Usar tus propias imágenes para los iconos de la barra de navegación inferior</string>
     <string name="settings_swipe_switch_pages">Deslizar para cambiar de página</string>
     <string name="settings_swipe_switch_pages_summary">Si se desactiva, solo se cambia de página con la barra de navegación</string>
+    <string name="settings_nav_hide_labels">Ocultar las etiquetas de navegación</string>
+    <string name="settings_nav_hide_labels_summary">Mostrar solo los iconos en la barra de navegación inferior</string>
     <string name="settings_nav_layout_title">Diseño de navegación</string>
     <string name="settings_show_plugin">Mostrar complemento</string>
     <string name="settings_show_superuser">Mostrar superusuario</string>
@@ -1093,4 +1103,18 @@
     <string name="susfs_priority_missing">No instalada o no disponible temporalmente</string>
     <string name="susfs_priority_load_error">No se pudo cargar la lista de aplicaciones.</string>
     <string name="susfs_priority_empty">No hay aplicaciones coincidentes.</string>
+    <string name="manager_update_title">Actualizar el gestor a %s</string>
+    <string name="manager_update_in_app">Actualizar en la aplicación</string>
+    <string name="manager_update_browser">Abrir en el navegador</string>
+    <string name="manager_update_hide">Ocultar</string>
+    <string name="manager_update_downloading">Descargando… %1$d%%</string>
+    <string name="manager_update_installing">Instalando…</string>
+    <string name="manager_update_installed">Gestor actualizado</string>
+    <string name="manager_update_submitted">Solicitud de instalación enviada</string>
+    <string name="manager_update_failed">No se pudo actualizar el gestor</string>
+    <string name="manager_update_download_failed">No se pudo descargar la actualización</string>
+    <string name="manager_update_bad_source">Origen de descarga de la actualización no válido</string>
+    <string name="manager_update_invalid_apk">No se pudo verificar el APK descargado</string>
+    <string name="manager_update_unsupported_arch">Esta actualización no es compatible con la arquitectura del dispositivo</string>
+    <string name="manager_update_install_failed">No se pudo completar la instalación</string>
 </resources>

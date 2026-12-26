@@ -40,6 +40,12 @@ export const docsSidebar: ThemeSidebarItem[] = [
             badge: { text: '推荐', type: 'tip' },
           },
           {
+            text: '在线修补',
+            link: '/guide/online/',
+            icon: 'ri:computer-line',
+            badge: { text: '浏览器', type: 'info' },
+          },
+          {
             text: 'Built-In',
             link: '/guide/install/built-in/',
             icon: 'ri:code-box-line',
@@ -370,6 +376,12 @@ export const docsSidebar: ThemeSidebarItem[] = [
         link: '/builtin/net-isolate/',
         icon: 'ri:wifi-off-line',
         badge: { text: '谨慎', type: 'warning' },
+      },
+      {
+        text: '指定路径隐藏',
+        link: '/builtin/path-hide/',
+        icon: 'ri:folder-off-line',
+        badge: { text: '需内核', type: 'warning' },
       },
       {
         text: 'NoMount',
@@ -799,6 +811,12 @@ export const enDocsSidebar: ThemeSidebarItem[] = [
             badge: { text: 'Recommended', type: 'tip' },
           },
           {
+            text: 'Online Patching',
+            link: '/en/guide/online/',
+            icon: 'ri:computer-line',
+            badge: { text: 'Browser', type: 'info' },
+          },
+          {
             text: 'Built-In',
             link: '/en/guide/install/built-in/',
             icon: 'ri:code-box-line',
@@ -1133,6 +1151,12 @@ export const enDocsSidebar: ThemeSidebarItem[] = [
         link: '/en/builtin/net-isolate/',
         icon: 'ri:wifi-off-line',
         badge: { text: 'Caution', type: 'warning' },
+      },
+      {
+        text: 'Path Hiding',
+        link: '/en/builtin/path-hide/',
+        icon: 'ri:folder-off-line',
+        badge: { text: 'Kernel Required', type: 'warning' },
       },
       {
         text: 'NoMount',

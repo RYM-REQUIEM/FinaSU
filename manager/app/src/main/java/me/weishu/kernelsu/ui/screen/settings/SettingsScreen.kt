@@ -129,6 +129,7 @@ fun rememberSettingsActions(
         onOpenDeviceSpoof = { navigator.push(Route.DeviceSpoof) },
         onOpenLsposed = { navigator.push(Route.LsposedStatus) },
         onOpenLogViewer = { navigator.push(Route.LogViewer()) },
+        onOpenPathHide = { navigator.push(Route.PathHide) },
         onSetDefaultUmountModules = viewModel::setDefaultUmountModules,
         onSetEnableWebDebugging = viewModel::setEnableWebDebugging,
         onSetHomeLayoutStyle = viewModel::setHomeLayoutStyle,

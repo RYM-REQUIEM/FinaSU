@@ -172,6 +172,13 @@
     <string name="profile_selinux_context">SELinux</string>
     <string name="profile_umount_modules">解除魔法阵</string>
     <string name="failed_to_update_app_profile">为 %s 更新 App Profile 变身失败！</string>
+    <string name="dynamic_compat">版本契约相容</string>
+    <string name="dynamic_compat_code">版本咒印</string>
+    <string name="dynamic_compat_full">心之契约全貌</string>
+    <string name="dynamic_compat_custom">自定义心之契约全貌</string>
+    <string name="dynamic_compat_hint">留空就沿用契约的默认值。改写版本咒印不会让内核多出新的魔法。</string>
+    <string name="dynamic_compat_number">请注入 1–4294967295 的魔力数值，或留空交给契约。</string>
+    <string name="dynamic_compat_length">只能写一行魔法咒文，最多 63 个 UTF-8 字节，太长会施法失败哦。</string>
     <string name="set_as_dynamic_manager">设为动态管理器</string>
     <string name="set_as_dynamic_manager_summary">铭记此应用的契约印记，并将其托付为动态管理器</string>
     <string name="dynamic_manager_set_failed">无法将 %s 设为动态管理器</string>
@@ -377,6 +384,7 @@
     <string name="settings_folk_mount_nomount_ui_fallback">上次觉醒没确认 NoMount 魔法界面已就绪；本次觉醒先交给 Built-in 法阵。这可不代表 NoMount 出故障。</string>
     <string name="settings_folk_mount_nomount_ui_unconfirmed">没确认 NoMount 魔法界面已就绪；下次觉醒会先交给 Built-in 法阵。</string>
     <string name="settings_folk_mount_step_interrupted">上次挂载法阵没走完；本次觉醒跳过它，免得再撞上同一道故障。</string>
+    <string name="settings_folk_mount_full_reboot_required">旧挂载法阵或规则可能仍在运转。软重启无法安全替换，须让设备完整重启。</string>
     <string name="settings_folk_mount_write_failed">修改 Folk Mount 模式变身失败。</string>
     <string name="settings_nomount">NoMount</string>
     <string name="nomount_section_driver">驱动</string>
@@ -633,6 +641,8 @@
     <string name="settings_nav_custom_icons_summary">用你自己的图片替换星图导航图标</string>
     <string name="settings_swipe_switch_pages">滑动切换星页</string>
     <string name="settings_swipe_switch_pages_summary">关闭后只能靠星图导航栏切换星页</string>
+    <string name="settings_nav_hide_labels">隐藏导航星名</string>
+    <string name="settings_nav_hide_labels_summary">开启后底部星栏只显示图标</string>
     <string name="settings_nav_layout_title">星图导航布局设置</string>
     <string name="settings_show_plugin">显示魔导器</string>
     <string name="settings_show_superuser">显示魔法使</string>
@@ -1093,4 +1103,18 @@
     <string name="susfs_priority_missing">尚未安装或暂时无法感知</string>
     <string name="susfs_priority_load_error">应用名录读取失败。</string>
     <string name="susfs_priority_empty">星图中没有匹配的应用。</string>
+    <string name="manager_update_title">将管理器更新至星辉 %s</string>
+    <string name="manager_update_in_app">在应用内更新</string>
+    <string name="manager_update_browser">在浏览器中打开</string>
+    <string name="manager_update_hide">暂隐</string>
+    <string name="manager_update_downloading">正在接收星辉… %1$d%%</string>
+    <string name="manager_update_installing">正在安装…</string>
+    <string name="manager_update_installed">管理器已焕新</string>
+    <string name="manager_update_submitted">已提交安装请求</string>
+    <string name="manager_update_failed">管理器焕新失败</string>
+    <string name="manager_update_download_failed">未能下载新星辉</string>
+    <string name="manager_update_bad_source">星辉下载来源无效</string>
+    <string name="manager_update_invalid_apk">下载的 APK 未通过校验</string>
+    <string name="manager_update_unsupported_arch">此更新不支持当前设备架构</string>
+    <string name="manager_update_install_failed">安装未完成</string>
 </resources>

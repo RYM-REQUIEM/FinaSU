@@ -8,7 +8,7 @@ config:
   - type: doc-hero
     full: true
     background: tint-plate
-    tintPlate: 236,229,210
+    tintPlate: 250,232,238
     hero:
       name: FinaSU
       tagline: Kernel-based Android Root
@@ -43,7 +43,7 @@ config:
           width: 26
           height: 26
           wrap: true
-        details: 默认使用 COUI 组件：原生栏位、按钮、卡片、分段选择与模糊材质，一键可切回 Material。部分效果需要 Android 14。
+        details: 一键切到 COUI 组件：原生栏位、按钮、卡片、分段选择与模糊材质，默认是 M3E。部分效果需要 Android 14。
         link: /setting/appearance/
       - title: 五套首页布局
         icon:

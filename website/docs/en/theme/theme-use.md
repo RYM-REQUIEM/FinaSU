@@ -95,6 +95,15 @@ The downloader only checks the file size, the minimum length and the AES-CBC con
 
 ::::
 
+## Theme Preview
+
+The theme import confirmation dialog offers **Preview** so you can see the effect of the currently selected content before applying it.
+
+- The preview is an isolated page that renders the five top-level pages, home, plugins, Superuser, modules and Settings, using the current interface skin and navigation settings.
+- It only uses the theme content selected in the import dialog; wallpaper light/dark mode and day/night dim follow the theme settings as well.
+- The preview is a read-only render target: you cannot navigate or change settings inside it. Tap "Return to theme import" in the top-left corner to go back to the dialog.
+- Closing the preview does not import or apply the theme; applying still requires confirmation in the import dialog.
+
 ## Import a Theme
 
 :::: steps
@@ -188,7 +197,7 @@ Settings → Appearance → Wallpaper → Restore default theme performs a compl
 - clears the main wallpaper, per-page backgrounds, video, title image and surface images;
 - clears the custom font and navigation icons;
 - clears music, sound effects and theme surface configuration;
-- resets the home layout (back to GridUI), the interface skin (back to COUI), Stats top layout, status tag hiding and color-related settings;
+- resets the home layout (back to GridUI), the interface skin (back to Material), Stats top layout, status tag hiding and color-related settings;
 - clears the app language set by the theme and returns to following the system.
 
 The color-related defaults after restoring include: follow system, `keyColor = 0`, system dynamic color available, TonalSpot, the 2025 color standard, `custom` generation mode and standard contrast. Root authorization, modules, App Profile and vibration are not affected.

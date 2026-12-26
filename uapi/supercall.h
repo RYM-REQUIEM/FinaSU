@@ -7,6 +7,7 @@
 
 #include "uapi/app_profile.h"
 #include "uapi/netisolate.h"
+#include "uapi/path_hide.h"
 #include "uapi/uts_view.h"
 
 // 2: allowlist v4 root profile flags
@@ -241,6 +242,22 @@ struct ksu_dynamic_manager_cmd {
  */
 #define KSU_DYNAMIC_MANAGER_FLAG_GRANTED (1U << 2)
 
+struct ksu_dynamic_manager_compat {
+    __u32 apk_version;
+    __u32 version;
+    __u32 uapi_version;
+    char version_full[64];
+};
+
+struct ksu_dynamic_manager_compat_cmd {
+    __u32 appid;
+    __u32 write;
+    __aligned_u64 revision;
+    char package[KSU_MAX_PACKAGE_NAME];
+    char hash[65];
+    struct ksu_dynamic_manager_compat compat;
+};
+
 struct ksu_dynamic_manager_app {
     __u32 appid; /* Output: application id */
     __u32 flags; /* Output: KSU_DYNAMIC_MANAGER_FLAG_* */
@@ -314,9 +331,13 @@ static const __u32 KSU_IOCTL_SET_INIT_PGRP = _IO('K', 19);
 static const __u32 KSU_IOCTL_GET_SULOG_FD = _IOW('K', 20, struct ksu_get_sulog_fd_cmd);
 static const __u32 KSU_IOCTL_DISABLE_ESCAPE_TO_ROOT = _IO('K', 21);
 static const __u32 KSU_IOCTL_LOOKUP_SYMBOLS = _IOW('K', 22, struct ksu_lookup_symbols_cmd);
-static const __u32 KSU_IOCTL_CHECK_FASTBOOTD = _IOC(_IOC_READ, 'K', 34, 0);
-static const __u32 KSU_IOCTL_GET_UID_POLICY_SNAPSHOT = _IOWR('K', 35, struct ksu_get_uid_policy_snapshot_cmd);
-static const __u32 KSU_IOCTL_GET_UID_POLICY_EVENT_FD = _IOW('K', 36, struct ksu_get_uid_policy_event_fd_cmd);
+static const __u32 KSU_IOCTL_CHECK_FASTBOOTD = _IOC(_IOC_READ, 'K', 23, 0);
+static const __u32 KSU_IOCTL_GET_UID_POLICY_SNAPSHOT = _IOWR('K', 24, struct ksu_get_uid_policy_snapshot_cmd);
+static const __u32 KSU_IOCTL_GET_UID_POLICY_EVENT_FD = _IOW('K', 25, struct ksu_get_uid_policy_event_fd_cmd);
+
+/* FinaSU extensions may share upstream numbers when direction or size differs. */
+static const __u32 KSU_IOCTL_DYNAMIC_MANAGER_COMPAT = _IOWR('K', 37, struct ksu_dynamic_manager_compat_cmd);
+static const __u32 KSU_IOCTL_GET_FULL_VERSION_COMPAT = _IOC(_IOC_READ, 'K', 100, 0);
 static const __u32 KSU_IOCTL_SET_DYNAMIC_MANAGERS = _IOC(_IOC_WRITE, 'K', 22, 0);
 static const __u32 KSU_IOCTL_GET_DYNAMIC_MANAGERS = _IOWR('K', 23, struct ksu_get_dynamic_managers_cmd);
 static const __u32 KSU_IOCTL_SET_DYNAMIC_MANAGER_GRANTS = _IOC(_IOC_WRITE, 'K', 24, 0);
@@ -334,6 +355,8 @@ static const __u32 KSU_IOCTL_CLEAR_NETISOLATE_EVENTS =
     _IOW('K', 32, struct ksu_netisolate_events);
 static const __u32 KSU_IOCTL_GET_TRY_UMOUNT =
     _IOWR('K', 33, struct ksu_get_try_umount_cmd);
+static const __u32 KSU_IOCTL_PATH_HIDE =
+    _IOWR('K', 38, struct ksu_path_hide_cmd);
 static const __u32 KSU_IOCTL_GET_FULL_VERSION = _IOR('K', 29, struct ksu_get_full_version_cmd);
 
 #endif

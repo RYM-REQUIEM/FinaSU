@@ -172,6 +172,13 @@
     <string name="profile_selinux_context">Ngữ cảnh SELinux</string>
     <string name="profile_umount_modules">Umount modules</string>
     <string name="failed_to_update_app_profile">Cập nhật Hồ sơ ứng dụng cho %s thất bại!</string>
+    <string name="dynamic_compat">Tương thích phiên bản</string>
+    <string name="dynamic_compat_code">Mã phiên bản</string>
+    <string name="dynamic_compat_full">Phiên bản đầy đủ</string>
+    <string name="dynamic_compat_custom">Phiên bản đầy đủ tùy chỉnh</string>
+    <string name="dynamic_compat_hint">Để trống để dùng giá trị mặc định. Đổi phiên bản không thêm chức năng cho nhân.</string>
+    <string name="dynamic_compat_number">Nhập từ 1 đến 4294967295 hoặc để trống.</string>
+    <string name="dynamic_compat_length">Một dòng, tối đa 63 byte UTF-8.</string>
     <string name="set_as_dynamic_manager">Đặt làm trình quản lý động</string>
     <string name="set_as_dynamic_manager_summary">Lưu chữ ký của ứng dụng này và tin cậy nó như một trình quản lý động</string>
     <string name="dynamic_manager_set_failed">Đặt %s làm trình quản lý động thất bại</string>
@@ -377,6 +384,7 @@
     <string name="settings_folk_mount_nomount_ui_fallback">Lần khởi động trước không xác nhận được giao diện NoMount đã sẵn sàng; lần khởi động này dùng engine Built-in. Điều này không chứng minh NoMount bị lỗi.</string>
     <string name="settings_folk_mount_nomount_ui_unconfirmed">Chưa xác nhận được giao diện NoMount đã sẵn sàng; lần khởi động tiếp theo sẽ dùng engine Built-in.</string>
     <string name="settings_folk_mount_step_interrupted">Một bước gắn kết trước đó chưa hoàn tất; lần khởi động này đã bỏ qua để tránh lặp lại cùng lỗi.</string>
+    <string name="settings_folk_mount_full_reboot_required">Các điểm gắn kết hoặc quy tắc trước đó có thể vẫn còn hiệu lực. Khởi động lại mềm không thể thay thế chúng một cách an toàn; cần khởi động lại thiết bị hoàn toàn.</string>
     <string name="settings_folk_mount_write_failed">Thay đổi chế độ Folk Mount thất bại.</string>
     <string name="settings_nomount">NoMount</string>
     <string name="nomount_section_driver">Trình điều khiển</string>
@@ -633,6 +641,8 @@
     <string name="settings_nav_custom_icons_summary">Dùng hình ảnh của riêng bạn cho các biểu tượng điều hướng dưới cùng</string>
     <string name="settings_swipe_switch_pages">Vuốt để chuyển trang</string>
     <string name="settings_swipe_switch_pages_summary">Khi tắt, chỉ có thể chuyển trang bằng thanh điều hướng</string>
+    <string name="settings_nav_hide_labels">Ẩn nhãn điều hướng</string>
+    <string name="settings_nav_hide_labels_summary">Chỉ hiển thị biểu tượng trên thanh điều hướng dưới</string>
     <string name="settings_nav_layout_title">Bố cục điều hướng</string>
     <string name="settings_show_plugin">Hiện plugin</string>
     <string name="settings_show_superuser">Hiện Superuser</string>
@@ -1093,4 +1103,18 @@
     <string name="susfs_priority_missing">Chưa cài đặt hoặc tạm thời không đọc được</string>
     <string name="susfs_priority_load_error">Không thể tải danh sách ứng dụng.</string>
     <string name="susfs_priority_empty">Không có ứng dụng phù hợp.</string>
+    <string name="manager_update_title">Cập nhật trình quản lý lên %s</string>
+    <string name="manager_update_in_app">Cập nhật trong ứng dụng</string>
+    <string name="manager_update_browser">Mở trong trình duyệt</string>
+    <string name="manager_update_hide">Ẩn</string>
+    <string name="manager_update_downloading">Đang tải xuống… %1$d%%</string>
+    <string name="manager_update_installing">Đang cài đặt…</string>
+    <string name="manager_update_installed">Đã cập nhật trình quản lý</string>
+    <string name="manager_update_submitted">Đã gửi yêu cầu cài đặt</string>
+    <string name="manager_update_failed">Không thể cập nhật trình quản lý</string>
+    <string name="manager_update_download_failed">Không thể tải bản cập nhật</string>
+    <string name="manager_update_bad_source">Nguồn tải bản cập nhật không hợp lệ</string>
+    <string name="manager_update_invalid_apk">Không thể xác minh APK đã tải xuống</string>
+    <string name="manager_update_unsupported_arch">Bản cập nhật này không hỗ trợ kiến trúc của thiết bị</string>
+    <string name="manager_update_install_failed">Cài đặt thất bại</string>
 </resources>

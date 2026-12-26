@@ -8,7 +8,7 @@ config:
   - type: doc-hero
     full: true
     background: tint-plate
-    tintPlate: 236,229,210
+    tintPlate: 250,232,238
     hero:
       name: FinaSU
       tagline: Kernel-based Android Root
@@ -43,7 +43,7 @@ config:
           width: 26
           height: 26
           wrap: true
-        details: Uses COUI components by default — native bars, buttons, cards, segmented controls and blur materials — and switches back to Material in one tap. Some effects need Android 14.
+        details: One tap switches to COUI components — native bars, buttons, cards, segmented controls and blur materials. The default is M3E. Some effects need Android 14.
         link: /en/setting/appearance/
       - title: Five Home Layouts
         icon:

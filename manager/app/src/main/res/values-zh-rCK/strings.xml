@@ -172,6 +172,13 @@
     <string name="profile_selinux_context">SELinux</string>
     <string name="profile_umount_modules">收起招牌菜</string>
     <string name="failed_to_update_app_profile">给 %s 更新 App Profile 翻车了！</string>
+    <string name="dynamic_compat">版本对味</string>
+    <string name="dynamic_compat_code">版本号牌</string>
+    <string name="dynamic_compat_full">整版名头</string>
+    <string name="dynamic_compat_custom">自个儿配的整版名头</string>
+    <string name="dynamic_compat_hint">留空就照旧用默认值。改了版本名号，秘酱料也不会多出一手新菜。</string>
+    <string name="dynamic_compat_number">填 1–4294967295 嘞，不想填就空着。</string>
+    <string name="dynamic_compat_length">只能占一行，最多 63 个 UTF-8 字节，写多了可就装不下啦。</string>
     <string name="set_as_dynamic_manager">封为流动掌柜</string>
     <string name="set_as_dynamic_manager_summary">把这应用的招牌印记住，认它当流动掌柜</string>
     <string name="dynamic_manager_set_failed">没封成 %s 当流动掌柜</string>
@@ -377,6 +384,7 @@
     <string name="settings_folk_mount_nomount_ui_fallback">上回开火没确认 NoMount 界面备齐；这回先让 Built-in 家伙掌勺。这可不能证明 NoMount 坏了嘞</string>
     <string name="settings_folk_mount_nomount_ui_unconfirmed">没确认 NoMount 界面备齐；下回开火先用 Built-in 家伙撑场嘞</string>
     <string name="settings_folk_mount_step_interrupted">上回挂载没走完；这回先跳过，免得同一锅又糊嘞</string>
+    <string name="settings_folk_mount_full_reboot_required">上回的挂载或规则可能还生效嘞，光软重启没法稳妥换掉，得完整重启设备。</string>
     <string name="settings_folk_mount_write_failed">Folk Mount 模式没改成。</string>
     <string name="settings_nomount">NoMount</string>
     <string name="nomount_section_driver">驱动</string>
@@ -642,6 +650,8 @@
     <string name="settings_nav_custom_icons_summary">拿自个儿的图换底部导航标</string>
     <string name="settings_swipe_switch_pages">划拉换页</string>
     <string name="settings_swipe_switch_pages_summary">关了就得点导航栏换页</string>
+    <string name="settings_nav_hide_labels">底栏不显示字儿</string>
+    <string name="settings_nav_hide_labels_summary">底栏只留图标，不写字儿</string>
     <string name="settings_nav_layout_title">导航栏布局设置</string>
     <string name="settings_show_plugin">显示配菜</string>
     <string name="settings_show_superuser">显示首席大厨</string>
@@ -1093,4 +1103,18 @@
     <string name="susfs_priority_missing">当前没装，或暂时读不到</string>
     <string name="susfs_priority_load_error">应用菜单读取失败。</string>
     <string name="susfs_priority_empty">没找到匹配的应用。</string>
+    <string name="manager_update_title">把管理器换新到 %s</string>
+    <string name="manager_update_in_app">在应用里换新</string>
+    <string name="manager_update_browser">去浏览器打开</string>
+    <string name="manager_update_hide">先收起来</string>
+    <string name="manager_update_downloading">正在下载… %1$d%%</string>
+    <string name="manager_update_installing">正在安装…</string>
+    <string name="manager_update_installed">管理器换新啦</string>
+    <string name="manager_update_submitted">安装请求已送出</string>
+    <string name="manager_update_failed">管理器没换新成功</string>
+    <string name="manager_update_download_failed">更新没下载下来</string>
+    <string name="manager_update_bad_source">更新下载地址不对</string>
+    <string name="manager_update_invalid_apk">下载的 APK 没通过检查</string>
+    <string name="manager_update_unsupported_arch">这个更新不适合当前设备架构</string>
+    <string name="manager_update_install_failed">没装成功</string>
 </resources>

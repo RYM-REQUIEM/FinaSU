@@ -172,6 +172,13 @@
     <string name="profile_selinux_context">SELinux içeriği</string>
     <string name="profile_umount_modules">Modüllerin bağlantısını kes</string>
     <string name="failed_to_update_app_profile">%s için uygulama profili güncellenemedi</string>
+    <string name="dynamic_compat">Sürüm uyumluluğu</string>
+    <string name="dynamic_compat_code">Sürüm kodu</string>
+    <string name="dynamic_compat_full">Tam sürüm</string>
+    <string name="dynamic_compat_custom">Özel tam sürüm</string>
+    <string name="dynamic_compat_hint">Varsayılanlar için boş bırakın. Sürümü değiştirmek çekirdeğe özellik eklemez.</string>
+    <string name="dynamic_compat_number">1–4294967295 arasında bir sayı girin veya boş bırakın.</string>
+    <string name="dynamic_compat_length">Tek satır, en fazla 63 UTF-8 baytı.</string>
     <string name="set_as_dynamic_manager">Dinamik yönetici olarak ayarla</string>
     <string name="set_as_dynamic_manager_summary">Bu uygulama imzasını kalıcı hale getir ve dinamik yönetici olarak güven</string>
     <string name="dynamic_manager_set_failed">%s dinamik yönetici olarak ayarlanamadı</string>
@@ -379,6 +386,7 @@
     <string name="settings_folk_mount_nomount_ui_fallback">Önceki önyükleme NoMount arayüzünün hazır olduğunu doğrulayamadı; bu önyükleme Built-in motorunu kullanıyor. Bu, NoMount arızası olduğunu kanıtlamaz.</string>
     <string name="settings_folk_mount_nomount_ui_unconfirmed">NoMount arayüzünün hazır olduğu doğrulanamadı; sonraki önyükleme Built-in motorunu kullanacak.</string>
     <string name="settings_folk_mount_step_interrupted">Önceki bağlama adımı tamamlanmadı; aynı hatanın yinelenmemesi için bu önyüklemede atlandı.</string>
+    <string name="settings_folk_mount_full_reboot_required">Önceki bağlamalar veya kurallar hâlâ etkin olabilir. Yumuşak yeniden başlatma bunları güvenli biçimde değiştiremez; cihazın tamamen yeniden başlatılması gerekir.</string>
     <string name="settings_folk_mount_write_failed">Folk Mount modu değiştirilemedi.</string>
     <string name="settings_nomount">NoMount</string>
     <string name="nomount_section_driver">Sürücü</string>
@@ -635,6 +643,8 @@
     <string name="settings_nav_custom_icons_summary">Alt gezinme simgeleri için kendi görsellerinizi kullanın</string>
     <string name="settings_swipe_switch_pages">Kaydırarak sayfa değiştir</string>
     <string name="settings_swipe_switch_pages_summary">Kapalıyken sayfalar yalnızca gezinme çubuğuyla değiştirilir</string>
+    <string name="settings_nav_hide_labels">Gezinme etiketlerini gizle</string>
+    <string name="settings_nav_hide_labels_summary">Alt gezinme çubuğunda yalnızca simgeleri göster</string>
     <string name="settings_nav_layout_title">Gezinme düzeni</string>
     <string name="settings_show_plugin">Eklentiyi göster</string>
     <string name="settings_show_superuser">Süper kullanıcıyı göster</string>
@@ -1095,4 +1105,18 @@
     <string name="susfs_priority_missing">Yüklü değil veya geçici olarak kullanılamıyor</string>
     <string name="susfs_priority_load_error">Uygulama listesi yüklenemedi.</string>
     <string name="susfs_priority_empty">Eşleşen uygulama yok.</string>
+    <string name="manager_update_title">Yöneticiyi %s sürümüne güncelle</string>
+    <string name="manager_update_in_app">Uygulama içinden güncelle</string>
+    <string name="manager_update_browser">Tarayıcıda aç</string>
+    <string name="manager_update_hide">Gizle</string>
+    <string name="manager_update_downloading">İndiriliyor… %1$d%%</string>
+    <string name="manager_update_installing">Yükleniyor…</string>
+    <string name="manager_update_installed">Yönetici güncellendi</string>
+    <string name="manager_update_submitted">Yükleme isteği gönderildi</string>
+    <string name="manager_update_failed">Yönetici güncellenemedi</string>
+    <string name="manager_update_download_failed">Güncelleme indirilemedi</string>
+    <string name="manager_update_bad_source">Güncelleme indirme kaynağı geçersiz</string>
+    <string name="manager_update_invalid_apk">İndirilen APK doğrulanamadı</string>
+    <string name="manager_update_unsupported_arch">Bu güncelleme cihazın mimarisini desteklemiyor</string>
+    <string name="manager_update_install_failed">Yükleme başarısız oldu</string>
 </resources>
