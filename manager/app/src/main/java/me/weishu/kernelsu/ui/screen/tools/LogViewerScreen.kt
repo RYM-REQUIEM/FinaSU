@@ -48,6 +48,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -152,6 +153,7 @@ private fun commandForSource(source: LogSource): String = when (source) {
 fun LogViewerScreen(initialTab: String = "dmesg") {
     val navigator = LocalNavigator.current
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
 
     var selected by remember {
@@ -210,8 +212,8 @@ fun LogViewerScreen(initialTab: String = "dmesg") {
             }
             Toast.makeText(
                 context,
-                if (ok) context.getString(R.string.log_viewer_saved, outPath)
-                else context.getString(R.string.log_viewer_save_failed),
+                if (ok) resources.getString(R.string.log_viewer_saved, outPath)
+                else resources.getString(R.string.log_viewer_save_failed),
                 Toast.LENGTH_LONG,
             ).show()
         }

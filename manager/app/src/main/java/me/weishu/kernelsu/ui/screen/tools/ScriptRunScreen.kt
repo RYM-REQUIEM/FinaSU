@@ -45,6 +45,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -105,6 +106,7 @@ private val QUICK_PRESETS = listOf(
 fun ScriptRunScreen() {
     val navigator = LocalNavigator.current
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
 
@@ -180,7 +182,7 @@ fun ScriptRunScreen() {
         if (outputText.isBlank()) return
         context.getSystemService(ClipboardManager::class.java)
             .setPrimaryClip(ClipData.newPlainText("FinaSU Script Output", outputText))
-        scope.launch { snackbar.showSnackbar(context.getString(R.string.script_output_copied)) }
+        scope.launch { snackbar.showSnackbar(resources.getString(R.string.script_output_copied)) }
     }
 
     @Composable
