@@ -244,6 +244,11 @@
     <string name="settings_pager_gesture_ios_like">iOS 风韵</string>
     <string name="settings_module_check_update">察仙符更新</string>
     <string name="settings_github_mirror">GitHub 下载加速</string>
+    <string name="auto_safe_mode">自动安境</string>
+    <string name="auto_safe_mode_summary">若连续二次启道未竟，下次启道时将禁绝诸仙符（含受管内核之器），须手动复启。</string>
+    <string name="auto_safe_mode_late_load">越狱模式下，自动安境不可用。</string>
+    <string name="auto_safe_mode_read_failed">无法读取自动安境之设。</string>
+    <string name="auto_safe_mode_save_failed">无法封存自动安境之设。</string>
     <string name="settings_github_mirror_summary">借公共镜像取 GitHub 之物。下载屡败或甚缓时启之。</string>
     <string name="grant_root_failed">授予 Root 败陨！</string>
     <string name="root_recovering">正在复还 Root 之权…</string>
@@ -865,8 +870,6 @@
     <string name="backup_preview_unavailable">此物无从窥探（%1$s）</string>
     <string name="backup_before_flash">炼化前先封存</string>
     <string name="backup_before_flash_summary">于炼化覆盖之前，为仙符或洞天封存玉简</string>
-    <string name="install_backup_before_flash">炼化前先封存</string>
-    <string name="install_backup_before_flash_summary">先将玉简藏入洞府</string>
     <string name="backup_restore_title">封存玉简</string>
     <string name="backup_open_list">打理玉简</string>
     <string name="backup_restore_action">归元</string>
@@ -1117,4 +1120,25 @@
     <string name="manager_update_invalid_apk">下载的 APK 未通过查验</string>
     <string name="manager_update_unsupported_arch">此更新不合当前设备架构</string>
     <string name="manager_update_install_failed">安装未成</string>
+    <string name="install_block_modules">Block kernel module loading (risky)</string>
+    <string name="install_block_modules_warning">Blocking a module required by the system, such as mkp on some MediaTek devices, may prevent booting. Enable this only if the modules can be safely blocked. If the device fails to boot, restore the stock boot or init_boot image with fastboot.</string>
+    <string name="install_block_modules_list">Modules to block</string>
+    <string name="install_block_modules_summary">Separate names with commas. Leave blank to allow all modules.</string>
+    <string name="install_block_modules_invalid">Use only ASCII letters, digits, and underscores. Up to 64 characters per name and 255 characters total.</string>
+    <string name="install_block_modules_confirm_title">Block kernel module loading?</string>
+    <string name="install_block_modules_confirm_message">Blocking a module required by the system, such as mkp on some MediaTek devices, may prevent booting.\n\nIf the device fails to boot, restore the stock boot or init_boot image with fastboot, or patch the image again with the list cleared.\n\nAfter confirming, enter the module names to block. Leaving the list blank will allow all modules.</string>
+    <string name="install_block_modules_confirm_ok">Enable blocking</string>
+    <string name="install_config_only">Update ramdisk configuration only</string>
+    <string name="install_config_only_summary">Keep the existing kernel, init, and kernel module and update the boot configuration in the ramdisk. The options below replace the existing boot settings.</string>
+    <string name="install_disable_preinit">Disable module preinit</string>
+    <string name="install_disable_preinit_summary">After flashing this image and rebooting, skip module actions that run before SELinux loads.</string>
+    <string name="install_disable_custom_rc">Disable module init.rc</string>
+    <string name="install_disable_custom_rc_summary">After flashing this image and rebooting, skip custom init.rc files provided by modules.</string>
+    <string name="install_force_features">Force features (%1$d)</string>
+    <string name="install_force_features_summary">After flashing and rebooting, these values are locked in feature settings. To unlock a feature, select Unlocked and patch the image again.</string>
+    <string name="install_feature_unlocked">Unlocked</string>
+    <string name="install_feature_force_on">Force on</string>
+    <string name="install_feature_force_off">Force off</string>
+    <string name="install_force_features_entry_summary">Lock kernel feature values. Takes effect after reboot.</string>
+    <string name="install_features_sheet_title">Force features</string>
 </resources>

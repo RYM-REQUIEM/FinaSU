@@ -12,15 +12,15 @@ Rust, so no upstream shell scripts or WebUI are imported.
 ## Pinned sources
 
 - NoMount: https://github.com/maxsteeel/nomount
-  commit `950d2ca6193d26fcd460e39397c31758e04d06ae` (tag `v2.4.0`).
+  commit `76dd549067e6b17eab588fd16cb88984cbe1f517` (tag `v2.4.1`).
   Imported from `kernel/src/` only:
 
   | upstream path | vendored path | sha256 |
   | --- | --- | --- |
-  | `kernel/src/nomount.c` | `kernel/src/nomount.c` | `b9082a3b8faadbaa0706e3f1958d7ff8d2b45b23af71aaa18abe5a8e7c975d43` |
-  | `kernel/src/nomount.h` | `kernel/src/nomount.h` | `38ea56b670e0467216530a568cd8c20013f6ecfe21748e2634e5452e5ba001fb` |
+  | `kernel/src/nomount.c` | `kernel/src/nomount.c` | `478abeb1f7d0e35b084ed309991366b346e0ea8b7ba18bc31e3eeb87a6ef8806` |
+  | `kernel/src/nomount.h` | `kernel/src/nomount.h` | `04b2a0dc3ff8525a928c52a69e6141f4cc4c6524d5f81f9a236e65fdeef69e09` |
   | `kernel/src/Kconfig` | `kernel/src/Kconfig` | `68e1d5a393eed6026b071149d0998d1652a598dfbcd4e4cd98f23e178337dbca` |
-  | `kernel/src/Makefile` | `kernel/src/Makefile` | `3a03d919526fd06b61fddb1e2ae60b427632e852c913eb192257ea3392dbd278` |
+  | `kernel/src/Makefile` | `kernel/src/Makefile` | `4789fa305c754e4c785d13c895ca08f6d73092b4516cfe1604ec98cf41286232` |
   | `kernel/LICENSE` | `kernel/LICENSE` | `8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643` |
   | `LICENSE` | `LICENSE` | `3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986` |
 
@@ -28,7 +28,7 @@ All imported files are byte-identical to upstream. No copyright notice has been
 replaced or added inside them; FinaSU attribution is not applied to upstream
 files.
 
-## v2.4.0 integration boundary
+## v2.4.1 integration boundary
 
 The imported driver speaks protocol v24. Its one-page payload layout and rule
 headers are unchanged from v23: rule-add and list headers are 24 bytes
@@ -37,12 +37,27 @@ delete header is 18 bytes (the same UID fields followed by `v_len`). List
 pagination still uses an opaque bucket/index cursor and an all-ones completion
 marker.
 
-v24 adds an optional 16-byte key descriptor for multipage payloads (up to 1 MiB
-for lists and 64 KiB batched add/delete) while still accepting the legacy
-8-byte pointer payload as a single 4 KiB page. FinaSU's Rust control path keeps
-using that single-page form, so its wire format is unchanged; it accepts v23
-and v24 drivers and rejects older ones. Upstream's multipage descriptor,
-probing and batching are not implemented here.
+FinaSU accepts v23 and v24 drivers. The legacy key contains an 8-byte
+pointer to a 4 KiB payload. The 16-byte v24 descriptor contains the same
+address, a 32-bit total byte count and 32 zero flag bits. A read-only 64 KiB
+version request tests the descriptor once per driver handle. The first
+successful rule flush or the first list continuation triggers this probe.
+A rejected descriptor leaves the driver in single-page mode.
+
+Rule and UID lists start at 4 KiB, grow to 64 KiB and then double up to
+1 MiB. An error reading a page fails the listing. UID changes still use one
+command per UID. For rule additions and deletions, the first 4068 data bytes
+fit in the legacy payload. After negotiation, ksud flushes **before the next
+record** once a batch reaches 64 KiB. The final whole record can therefore
+cross that threshold. Extended writes advertise exactly 4096 plus the data
+length, even when the allocation is rounded up to a whole page.
+
+As in the upstream queue, an oversized first record requires an already
+negotiated descriptor or fails with E2BIG. FinaSU validates the whole plan
+before writing. If a later record alone exceeds 4068 bytes, ksud checks
+descriptor support during validation so legacy drivers do not receive a
+partial plan. Failed writes are never replayed. FinaSU also retains its
+rule readback and boot-time cleanup checks.
 
 Existing rules keep the protocol's default scope (`uid = uid_end = 0`, no
 denied range), and a single explicit UID is encoded with `uid_end = uid`. The
@@ -121,7 +136,7 @@ matching `userspace/ksud/bin/aarch64/<kmi>_kernelsu.ko`. Output is staged as
 The upstream `kernel/src/Makefile` appends a commit count to
 `NOMOUNT_VERSION` only when the source tree's enclosing git repository has an
 origin URL containing `nomount`. Inside this repository that condition is
-false, so the built module reports the plain base version (`24` for v2.4.0).
+false, so the built module reports the plain base version (`24` for v2.4.1).
 FinaSU's driver check therefore compares against the base version, not a commit
 count.
 
